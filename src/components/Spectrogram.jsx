@@ -27,33 +27,32 @@ export default function Spectrogram({ enabled = true }) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    const container = canvas?.parentElement;
     const ctx = canvas?.getContext("2d", { alpha: false });
-    if (!canvas || !ctx || !enabled) return undefined;
+    if (!canvas || !container || !ctx || !enabled) return undefined;
 
     let frame = 0;
     let disposed = false;
-    let reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const paint = (time) => {
       if (disposed || document.visibilityState === "hidden") return;
+      const { width, height } = container.getBoundingClientRect();
+      if (!width || !height) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = window.innerWidth;
-      const height = window.innerHeight;
       const pixelWidth = Math.floor(width * dpr);
       const pixelHeight = Math.floor(height * dpr);
       if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
         canvas.width = pixelWidth;
         canvas.height = pixelHeight;
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = PALETTE.bg;
       ctx.fillRect(0, 0, width, height);
 
-      const cols = width < 720 ? 36 : 64;
-      const rows = width < 720 ? 16 : 26;
-      const gap = 3;
+      const cols = width < 420 ? 28 : width < 720 ? 40 : 64;
+      const rows = height < 140 ? 12 : 20;
+      const gap = 2;
       const cellW = width / cols;
       const cellH = height / rows;
       const stamp = reducedMotion.matches ? 12000 : time;
@@ -63,20 +62,16 @@ export default function Spectrogram({ enabled = true }) {
         for (let col = 0; col < cols; col += 1) {
           const nx = (col + 0.5) / cols;
           const ny = (row + 0.5) / rows;
-          let { v } = sample(nx, ny, stamp, window.scrollY);
+          let { v } = sample(nx, ny, stamp, 0);
           if (!reducedMotion.matches) {
             v += pointerBoost(nx, ny, pointer.current.x, pointer.current.y);
-            for (const point of trail.current) {
-              v += pointerBoost(nx, ny, point.x, point.y) * point.life * 0.45;
-            }
+            for (const point of trail.current) v += pointerBoost(nx, ny, point.x, point.y) * point.life * 0.45;
           }
           ctx.fillStyle = colorAt(v);
           ctx.fillRect(gap / 2 + col * cellW, gap / 2 + row * cellH, Math.max(1, cellW - gap), Math.max(1, cellH - gap));
         }
       }
-      if (getAnimationPolicy({ visible: true, reducedMotion: reducedMotion.matches }) === "continuous") {
-        frame = requestAnimationFrame(paint);
-      }
+      if (getAnimationPolicy({ visible: true, reducedMotion: reducedMotion.matches }) === "continuous") frame = requestAnimationFrame(paint);
     };
 
     const schedule = () => {
@@ -87,8 +82,10 @@ export default function Spectrogram({ enabled = true }) {
     };
     const onPointerMove = (event) => {
       if (reducedMotion.matches) return;
-      const x = event.clientX / window.innerWidth;
-      const y = event.clientY / window.innerHeight;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
       pointer.current = { x, y };
       trail.current.push({ x, y, life: 1 });
       if (trail.current.length > 14) trail.current.shift();
@@ -100,19 +97,20 @@ export default function Spectrogram({ enabled = true }) {
       }
       schedule();
     };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(container);
 
-    document.addEventListener("pointermove", onPointerMove, { passive: true });
+    canvas.addEventListener("pointermove", onPointerMove, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("resize", schedule, { passive: true });
     reducedMotion.addEventListener?.("change", schedule);
     schedule();
 
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
-      document.removeEventListener("pointermove", onPointerMove);
+      observer.disconnect();
+      canvas.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("resize", schedule);
       reducedMotion.removeEventListener?.("change", schedule);
     };
   }, [enabled]);

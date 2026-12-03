@@ -1,65 +1,88 @@
-# WIRED OS — Personal Interface Design
+# NAVI OS — WIRED Personal Interface Design
 
 ## Intent
 
-Turn the lifeqsoll portfolio into one local, browser-only environment that is memorable to explore while keeping the engineering portfolio easy to read. The command line is a first-class way in, but navigation and readable pages remain available to visitors who do not use commands.
+Create a browser-based personal computer interface inspired by the supplied NAVI/Copland OS reference: a cold, pale LCD desktop with a mechanical eye, radial controls, thin network geometry, and functional movable application windows. The portfolio remains readable and professional inside the environment. The user requested a visual preview of the desktop before substantial work on all project demonstrations; implementation pauses after that preview for visual feedback.
+
+## Product identity
+
+- Display name: `NAVI OS`
+- Hostname: `wired`
+- Username: `emosensei`
+- Public identity: `lifeqsoll`
+- Prompt: `emosensei@wired:~$`
+- Store identity values in one central config module.
 
 ## Goals
 
-- Preserve the existing React/Vite stack, dark blue palette, IBM Plex Mono, Manrope, Unbounded, and the original Canvas spectrogram field and pointer-tail behavior from `lifeqsoll/bio` (`src/Spectrogram.jsx`, `src/field.js`).
-- Add a first-visit, skippable 4–7 second virtual boot, a keyboard-friendly terminal, local virtual files, and EN/RU content.
-- Make each of the four real projects a distinct browser application, with truthful architecture and a clearly marked local demonstration.
-- Add a seven-step narrative WIRED game with actual answer validation and local progress.
-- Keep all input and cursor effects local. Do not add backend requirements, API keys, external scans, or fabricated live inference.
-- Build for GitHub Pages at `/bio/`, work at desktop and mobile sizes, and honor reduced motion.
+- Preserve React/Vite, GitHub Pages `/bio/`, EN/RU, the original three font families, safe virtual terminal, virtual filesystem, four honest project demos, WIRED story, and no backend.
+- Make the full viewport a light, quiet NAVI desktop, not a scrolling portfolio and not a full-screen terminal.
+- Draw a recognizable mechanical circular eye from layered SVG parts. Animate rings independently and support radial navigation with connected technical lines.
+- Implement a local window manager: open several apps, drag, resize, focus, minimize/restore, maximize/restore, close, and mobile full-screen behavior.
+- Build and show the desktop preview first. After the user evaluates that visible preview, continue the remaining modules.
+- Keep input and cursor motion local. Synthetic system values and project data are visibly identified as virtual/demo state.
 
-## Non-goals and anti-goals
+## Visual direction
 
-- No real OS boot, shell, filesystem, project inference, security scan, PSP binary, or external API is run in the browser.
-- No claim that RustCraft already implements Minecraft gameplay parity, generated terrain, redstone, or its long-term roadmap.
-- No claim that Gavel AI can prove image provenance; saved cases are labeled prepared examples.
-- No green hacker-terminal look, heavy glow, glass-card UI, or decorative fake metrics.
+- Use the attached image as the main composition reference: cold near-white/blue-gray surface, dark precise eye, chamfered labels, fine connection paths, left vertical rail, compact identity block, small top indicators and a sparse network mesh.
+- Starting colors: background `#DFE9EB`, cool white `#F0F4F3`, muted blue `#8EAEBF`, steel `#547A91`, dark `#19303C`, text `#253239`, eye `#080D10`, technical line `#71868E`.
+- Use thin/condensed labels and monospaced system data. Retain IBM Plex Mono, Manrope, Unbounded where appropriate; no large marketing hero, green hacker style, SaaS cards, glass, excessive glow, neon, purple gradients, or rounded pill buttons.
+- Construct all important elements from React, CSS, SVG and Canvas; do not use the supplied image as a background or copy image pixels into an asset.
+- The global desktop uses a subdued SVG/Canvas network mesh. The original pointer-reactive spectrogram is not global; it is mounted only inside SysSpectogram.
 
-## Verified source state informing the UI
+## Desktop and navigation
 
-- The portfolio source is React 19/Vite with the three requested Fontsource families. Its background is a fixed Canvas raster grid sampled from `field.js`; pointer proximity adds local signal and a decaying pointer trail. The production Vite build currently targets `docs/` with a relative base.
-- SysSpectogram 1.6.0 describes Python as the canonical CSV/host-ML path. Its optional Rust agent provides integrity signals, eBPF probes with userspace fallback, and bounded shadow telemetry. Guard-core provides Rust rule/risk work over a Unix socket. The Tauri/Svelte Control Center and SSH/device-token Fleet Center are real project surfaces. ONNX is optional; without model artifacts it stays on metrics/rules/agent behavior. An official Pages demo exists.
-- PENTAGRA is an active Go application with Cobra CLI, Bubble Tea TUI, scope/profile/orchestration modules, SQLite persistence/checkpoints, and an embedded loopback dashboard using Sigma.js/Graphology. The new WIRED OS view will use only local prepared records and must not execute its scanner or touch network targets.
-- Gavel AI is a Python/Gradio prototype with a frozen OpenCLIP learned detector, anatomy/artifact/geometry layers, a non-voting lighting cue, Fusion A, and a typed EvidenceProtocol. Its outputs are signals for manual verification. Sample images and documented screenshot cases exist; the browser view will present saved examples, never imply that a browser inference ran.
-- RustCraft-PSP is in bootstrap and platform/core qualification with partial chunk-backed synthetic scene/player-control work. It has not implemented complete Minecraft gameplay or a full world. The checked-out repository has no committed screenshots. The browser voxel view is an illustration of chunk concepts, not a PSP build.
+- Fixed left rail: NAVI emblem, vertical `NAVI OS` label, session marker, small controls.
+- Upper-left identity panel: live public GitHub avatar URL with fallback, EMOSENSEI / LIFEQSOLL, AI / ML Developer, virtual connection and session status. Click opens Profile.
+- Upper system strip: small virtual status indicators; simulated values are labeled as such.
+- Upper right: browser-local date/time, elapsed session uptime, interface status and language.
+- Mechanical eye is the visual center. Independent outer ticks, segmented rings, inner tracks/iris and pupil move at low speed; cursor subtly steers pupil. Radial labels: MENU, DATA, MAIL, NETWORK CONNECT, TERMINAL. Clicking opens an app window after a short signal-line animation.
+- Bottom strip: compact system bar and integrated media player. Player source is a configurable value, unset by default. If unset, the player honestly reports unavailable media; if configured later, native audio provides play/pause/seek/volume/mute/loop. Music starts only after the user presses play, survives app-window changes, and volume/mute persist locally. Do not download or redistribute Duvet or any other copyrighted track.
+- Applications: Menu, Profile, Data, Mail, Network, Settings, Terminal, SysSpectogram, PENTAGRA, Gavel AI, RustCraft-PSP, WIRED.
+- Windows open concurrently, keep component state while minimized, have title-bar drag, pointer resizing, focus ordering, minimize/restore, maximize/restore, close, and a launcher/taskbar. Small screens use a fullscreen/stacked app sheet.
+- Network app graph supports local node selection, dragging, pan/zoom and reset. No graph service or network scan is called.
+
+## Boot and settings
+
+- First visit: brief dark virtual Arch-style messages, then an animated light NAVI assembly (scan line, pupil, rings, connection paths, labels, identity, mesh, bottom player). Keep total onboarding about 4–7 seconds, with skip; returning visit opens the desktop immediately. `reboot` replays the sequence. Reduced motion collapses the assembly to a short static transition.
+- Settings: EN/RU, volume, mute, optional SFX, reduced motion, scanline intensity, boot toggle/replay, desktop layout reset, and game progress reset. Persist only user choices locally. Never auto-switch to dark based on OS theme.
+
+## Applications and factual constraints
+
+- Profile/Data/Mail/Network expose verified public facts, interests, achievements, project links, and graph relationships.
+- Terminal is a dark app inside a light NAVI frame, with the previous requested command registry, argument parsing, history, completion, VFS, Ctrl+L/C, and no host command execution.
+- SysSpectogram owns the original blue Canvas spectrogram and cursor trail, synthetic monitoring scenario, architecture, and official live-demo link. Project README/source describes Python as the canonical CSV/host-ML path; Rust agent provides optional integrity/eBPF and bounded shadow telemetry; guard-core handles Rust rule/risk work; Control Center is Tauri/Svelte; Fleet uses SSH/device token; ONNX is optional with a metrics/rules fallback when artifacts are absent.
+- PENTAGRA is an active Go workspace with CLI, Bubble Tea TUI, scoped orchestration, SQLite persistence/checkpoints, embedded Sigma.js/Graphology dashboard and research notes. Its new browser demo uses prepared local data only and never executes real scan behavior.
+- Gavel AI is a Python/Gradio prototype with frozen OpenCLIP learned signal, anatomy/artifact/geometry layers, a non-voting light/physics cue, Fusion A and EvidenceProtocol. Prepared browser cases are not new inference and are signals for manual review, not proof.
+- RustCraft-PSP is a Rust 1.5.2 port project in bootstrap/platform qualification with partial synthetic chunk-backed scene/player work; it is not complete gameplay or a generated Minecraft world. The audited repository has no committed screenshots; browser scene remains a concept illustration.
+- WIRED retains an original sequential seven-level puzzle narrative, safe local hints, progress storage, restart and secret ending.
+- QuickDesk was inspected as requested; the accessible checkout contains only a short README and no graph implementation or usable visual reference code. Implement the specified graph interaction directly without copying.
 
 ## Approaches
 
-1. **Recommended: React/Vite single-page WIRED OS.** Reuse the existing signal renderer and fonts, add a small hash router and focused React modules, keep demos in local data, and draw the interactive graph/voxel concepts with Canvas/SVG. This preserves the actual visual foundation and avoids new runtime dependencies.
-2. **Keep the current portfolio and link to four standalone demos.** This is smaller, but breaks the requested shared OS experience and leaves the terminal/game behavior fragmented.
-3. **Adopt a desktop-window/terminal framework and external project embeds.** This increases dependencies and makes GitHub Pages behavior, privacy, and honest offline demonstrations harder to guarantee.
+1. **Chosen: React/Vite SVG-first desktop.** Build eye and precision lines with SVG, a small local network mesh, and a reducer-based window manager. This matches the supplied reference, preserves the current runtime, and avoids heavyweight 3D/graph dependencies.
+2. **Keep a static portfolio and add one terminal panel.** This would conflict with the user's final instruction that the graphical environment is the primary interface.
+3. **Use a full 3D scene or embedded desktop framework.** This adds weight and makes responsive, accessible, static-hosted windows harder without improving this 2D reference.
 
-Proceed with approach 1, as requested by the user.
+Proceed with approach 1, as specified by the user.
 
-## Architecture
+## Technical architecture
 
-- React/Vite app shell owns the current hash route, EN/RU locale, boot state, navigation, and the shared spectrogram background.
-- `src/boot/` implements first-visit timing and skip/reboot. `src/terminal/` owns input/history/completion, a declarative safe command registry, and display output. `src/filesystem/` resolves paths against an in-memory tree whose Markdown content comes from the same verified data used by portfolio pages.
-- `src/data/` is the source of personal/project facts and translation keys. `src/i18n/` owns full EN/RU UI copy.
-- `src/projects/{sysspectogram,pentagra,gavel,rustcraft}/` each owns a distinct local demonstration and a shared concise project header/return action.
-- `src/wired/` owns a seven-stage puzzle state machine, input validation, localStorage progress, restart and secret ending.
-- Existing Canvas sampling stays a separate renderer. Visibility and reduced-motion checks limit animation work; no pointer samples leave the browser.
-- Vite outputs `dist/`; a GitHub Actions Pages workflow publishes the artifact with base `/bio/`. Hash routing keeps app views refresh-safe on GitHub Pages.
+- `src/config/navi.js`: all system identity and configurable media source.
+- `src/desktop/`: desktop shell, eye, rail, status, radial controls, network backdrop.
+- `src/windows/`: reducer/window manager, frame, taskbar and app registry.
+- `src/audio/`: global audio provider and media player that remains mounted across windows.
+- `src/applications/{profile,data,mail,network,settings,terminal}/`: first-party apps. `src/projects/*` holds the four project applications.
+- `src/boot/`: two-stage virtual boot and persisted first-visit state.
+- `src/filesystem/`, `src/terminal/`, `src/wired/`, `src/i18n/`, `src/data/`: local command/files/story/content systems.
+- `src/projects/sysspectogram/` is the sole route that mounts `Spectrogram`; its effects are cleaned up on window close.
+- Use Node `node:test` for pure state and data modules, then browser tests for interaction and visual layout.
+- GitHub Pages build remains `/bio/`, output `dist/`, and deploy workflow is manual only. No publication is part of the work.
 
-## Implementation calls
+## Review checkpoint and acceptance
 
-- The empty workspace has no Git metadata or remote. Work begins in a local initial branch named `wired/os`; no push or publication is part of this work.
-- Use browser-native Canvas/SVG and Node's built-in test runner. Do not add a router, chart, 3D, terminal, or game dependency.
-- Telemetry curves, risk visualization, incidents, graph objects, and voxel terrain are deterministic synthetic demo data. Each view labels that status in its visible UI.
-- The terminal command set is simulated and limited to registered handlers. Unknown commands and invalid paths return local errors; no command reaches the host.
-- Image demo cases and SysSpectogram screenshots may be copied from their own repositories with attribution/links. RustCraft gets a generated concept illustration because its repository has no committed screenshots.
+First deliver a functioning preview with the light desktop composition, mechanical eye, interactive radial labels, responsive network mesh, real identity panel, live clock/status, draggable/resizable multi-window manager, basic app launcher, and bottom media player with the truthful no-source state. Preview controls must work; no dead decorative controls. Include terminal/profile/network/settings windows in a usable baseline.
 
-## Acceptance
+After the preview is shown and the user evaluates it, continue full localization, VFS/command behavior, all project-specific demos, WIRED, and final production documentation/verification.
 
-- First visit shows an explicitly virtual boot; skip opens the terminal. Returning visit skips the wait. `reboot` reruns it.
-- The original blue Canvas field remains, reacts to pointer movement with a local boost and fade trail, and pauses when appropriate.
-- All requested terminal commands/help paths work with history, Tab, Ctrl+L, Ctrl+C, paths, mobile input, and understandable errors.
-- EN/RU covers navigation, boot, terminal, portfolio, every project app, and WIRED game.
-- Every project demo is interactive, project-specific, local-only, and visibly marked as demonstration data where applicable.
-- WIRED has seven sequential validated levels, persisted progress, restart, wrong-answer feedback, and a secret ending.
-- `npm run build`, automated unit tests, app smoke checks, and desktop/mobile visual checks pass. Deployment instructions do not publish until the owner chooses to.
+Final acceptance: project apps remain truthful/local, original spectrogram runs only in SysSpectogram, no real scanning or inference is fabricated, all terminal/game requirements work, mobile and keyboard are usable, reduced-motion and hidden-tab behavior are correct, and production builds at `/bio/`.

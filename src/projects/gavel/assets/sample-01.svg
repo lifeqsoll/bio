@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+  <title id="title">Illustrative coastal scene 01</title>
+  <rect width="640" height="400" fill="#d9e6e7"/><path d="M0 0h640v180H0z" fill="#b8cdd3"/><circle cx="480" cy="94" r="39" fill="#e8e6d7"/>
+  <path d="M0 220 112 168l92 55 118-84 104 79 100-46 114 67v161H0z" fill="#738f96"/><path d="m0 260 121-32 98 34 104-43 128 49 76-25 113 28v129H0z" fill="#a7bfc1"/>
+  <path d="M0 299c87-20 127 18 205 2s130-16 201 4 143-7 234-14v109H0z" fill="#d0dedc"/><path d="M0 337c89 10 138-9 224 4s174-7 256 2 113 10 160 0" fill="none" stroke="#758f96" stroke-width="4"/>
+  <g fill="#263a42"><path d="M93 243h7v33h-7zm-8 12h24v7H85zM265 245h6v40h-6zm-9 10h24v6h-24zM537 246h7v35h-7zm-7 12h22v6h-22z"/></g>
+  <g fill="none" stroke="#415c65" stroke-width="2"><path d="M0 382h640M30 362h74m328-16h101"/><circle cx="318" cy="300" r="5"/><circle cx="579" cy="341" r="4"/></g>
+</svg>

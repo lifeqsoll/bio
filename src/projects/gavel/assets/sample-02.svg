@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+  <title id="title">Illustrative synthetic portrait 02</title>
+  <rect width="640" height="400" fill="#dce5e0"/><path d="M0 0h170v400H0zm470 0h170v400H470z" fill="#bdceca"/>
+  <path d="M150 400c17-107 89-149 170-149s153 42 170 149" fill="#526b70"/><path d="M253 258h134l16 66-83 49-83-49z" fill="#d5d9d1"/>
+  <path d="M244 137c0-72 33-107 76-107 56 0 81 41 81 111v47c0 58-38 101-80 101-44 0-77-45-77-101z" fill="#b9856e"/>
+  <path d="M238 140c-14-73 25-130 85-130 63 0 91 51 82 128l-18-40-18-16-20 25-15-30-23 37-18-32-17 39-20-12z" fill="#443c3d"/>
+  <path d="M265 165h40m50 0h39" stroke="#34464d" stroke-width="5" stroke-linecap="round"/><ellipse cx="284" cy="170" rx="12" ry="8" fill="#d9e0dc"/><ellipse cx="374" cy="170" rx="12" ry="8" fill="#d9e0dc"/><circle cx="284" cy="170" r="4" fill="#35464d"/><circle cx="374" cy="170" r="4" fill="#35464d"/>
+  <path d="M329 176 315 218l20 3m-32 33q25 16 50-1" fill="none" stroke="#754e48" stroke-width="4" stroke-linecap="round"/>
+  <g fill="none" stroke="#8ba49e" stroke-width="2"><path d="M42 70h88v2H42zm466 260h88v2h-88z"/><circle cx="84" cy="320" r="20"/><path d="M84 290v60m-30-30h60"/></g>
+</svg>

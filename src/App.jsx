@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import AppShell from "./components/AppShell.jsx";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import BootSequence from "./boot/BootSequence.jsx";
 import { getBrowserStorage, markBootComplete, shouldShowBoot } from "./boot/bootState.js";
-import SignalReadout from "./components/SignalReadout.jsx";
-import Spectrogram from "./components/Spectrogram.jsx";
-import { parseRoute, routeFor } from "./routing.js";
+import NaviDesktop from "./desktop/NaviDesktop.jsx";
+import { parseRoute } from "./routing.js";
+import { createLifecycleState, transitionLifecycle } from "./system/lifecycle.js";
+
+const LANGUAGE_KEY = "navi-language-v1";
 
 function subscribe(onChange) {
   window.addEventListener("hashchange", onChange);
@@ -15,81 +16,68 @@ function getHash() {
   return window.location.hash;
 }
 
+function readLanguage() {
+  try {
+    return window.localStorage.getItem(LANGUAGE_KEY) === "ru" ? "ru" : "en";
+  } catch {
+    return "en";
+  }
+}
+
 export default function App() {
   const hash = useSyncExternalStore(subscribe, getHash, () => "");
   const route = parseRoute(hash);
-  const [lang, setLang] = useState("en");
+  const lifecycleTimer = useRef(0);
+  const [lang, setLang] = useState(readLanguage);
   const [boot, setBoot] = useState(() => {
     const active = shouldShowBoot(getBrowserStorage(window), window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    return { active, signalReady: !active, run: 0 };
+    return { active, phase: active ? "boot" : "ready", run: 0 };
   });
-  const navigate = useCallback((page, project) => {
-    window.location.hash = routeFor(page, project).slice(1);
+  const [lifecycle, setLifecycle] = useState(() => createLifecycleState(boot.active ? "STARTUP" : "DESKTOP"));
+
+  const changeLanguage = useCallback((next) => {
+    setLang(next === "ru" ? "ru" : "en");
+    try {
+      window.localStorage.setItem(LANGUAGE_KEY, next === "ru" ? "ru" : "en");
+    } catch {
+      // The language switch still works for this visit if storage is blocked.
+    }
   }, []);
   const finishBoot = useCallback(() => {
     markBootComplete(getBrowserStorage(window));
-    setBoot((state) => ({ ...state, active: false, signalReady: true }));
-    navigate("terminal");
-  }, [navigate]);
-  const restartBoot = useCallback(() => {
-    setBoot((state) => ({ active: true, signalReady: false, run: state.run + 1 }));
+    setBoot((current) => ({ ...current, active: false, phase: "ready" }));
+    setLifecycle((current) => transitionLifecycle(current, "DESKTOP"));
   }, []);
-  const activateSignal = useCallback(() => {
-    setBoot((state) => ({ ...state, signalReady: true }));
+  const setBootPhase = useCallback((phase) => {
+    setBoot((current) => ({ ...current, phase }));
+    if (phase === "assembly") setLifecycle((current) => transitionLifecycle(current, "INITIALIZING"));
+    else if (phase === "boot") setLifecycle((current) => transitionLifecycle(current, "STARTUP"));
   }, []);
-
-  useEffect(() => {
-    if (!boot.active && !window.location.hash) navigate("terminal");
-  }, [boot.active, navigate]);
+  const reboot = useCallback(() => {
+    window.clearTimeout(lifecycleTimer.current);
+    setLifecycle((current) => transitionLifecycle(current, "SHUTDOWN"));
+    lifecycleTimer.current = window.setTimeout(() => {
+      setLifecycle((current) => transitionLifecycle(current, "STARTUP"));
+      setBoot((current) => ({ active: true, phase: "boot", run: current.run + 1 }));
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 680);
+  }, []);
+  const shutdown = useCallback(() => {
+    window.clearTimeout(lifecycleTimer.current);
+    setLifecycle((current) => transitionLifecycle(current, "SHUTDOWN"));
+    lifecycleTimer.current = window.setTimeout(() => setLifecycle((current) => transitionLifecycle(current, "OFF")), window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 680);
+  }, []);
+  const powerOn = useCallback(() => {
+    window.clearTimeout(lifecycleTimer.current);
+    setLifecycle((current) => transitionLifecycle(current, "STARTUP"));
+    setBoot((current) => ({ active: true, phase: "boot", run: current.run + 1 }));
+  }, []);
+  useEffect(() => () => window.clearTimeout(lifecycleTimer.current), []);
+  const setLifecycleState = useCallback((next) => setLifecycle((current) => transitionLifecycle(current, next)), []);
 
   return (
     <>
-      <Spectrogram enabled={boot.signalReady} />
-      <div className="signal-veil" aria-hidden="true" />
-      <AppShell lang={lang} onLanguageChange={setLang} route={route} navigate={navigate} onReboot={restartBoot}>
-        <RouteView route={route} lang={lang} navigate={navigate} />
-      </AppShell>
-      <SignalReadout lang={lang} />
-      <BootSequence key={boot.run} active={boot.active} lang={lang} onComplete={finishBoot} onSignalReady={activateSignal} />
+      <NaviDesktop route={route} lang={lang} onLanguageChange={changeLanguage} onReboot={reboot} onShutdown={shutdown} onPowerOn={powerOn} lifecycle={lifecycle} onLifecycleChange={setLifecycleState} bootStage={boot.active ? boot.phase : "ready"} />
+      <BootSequence key={boot.run} active={boot.active} lang={lang} onComplete={finishBoot} onPhaseChange={setBootPhase} />
     </>
   );
-}
-
-function RouteView({ route, lang, navigate }) {
-  const ru = lang === "ru";
-  const projects = [
-    ["sysspectogram", "SysSpectogram"],
-    ["pentagra", "PENTAGRA"],
-    ["gavel", "Gavel AI"],
-    ["rustcraft", "RustCraft-PSP"],
-  ];
-  if (route.page === "home") {
-    return (
-      <section className="intro-panel">
-        <p className="eyebrow">{ru ? "ЛИЧНАЯ ИНЖЕНЕРНАЯ СРЕДА" : "PERSONAL ENGINEERING ENVIRONMENT"}</p>
-        <h1>WIRED OS</h1>
-        <p className="intro-lead">{ru ? "Интерфейс проектов и экспериментов lifeqsoll." : "A personal interface for lifeqsoll’s projects and experiments."}</p>
-        <div className="route-actions">
-          <button className="action-button primary" onClick={() => navigate("terminal")}>{ru ? "Открыть терминал" : "Open terminal"}</button>
-          <button className="action-button" onClick={() => navigate("projects")}>{ru ? "Исследовать проекты" : "Explore projects"}</button>
-        </div>
-        <ul className="project-list">
-          {projects.map(([id, name]) => <li key={id}><a href={routeFor("project", id)}>{name}<span>↗</span></a></li>)}
-        </ul>
-      </section>
-    );
-  }
-  if (route.page === "project") {
-    const project = projects.find(([id]) => id === route.project);
-    return <section className="content-panel"><p className="eyebrow">{ru ? "УСТАНОВЛЕННОЕ ПРИЛОЖЕНИЕ" : "INSTALLED APPLICATION"}</p><h1>{project?.[1] ?? ""}</h1><p>{ru ? "Интерфейс приложения загружается." : "Application interface is loading."}</p></section>;
-  }
-  const titles = {
-    terminal: ru ? "Виртуальный терминал" : "Virtual terminal",
-    projects: ru ? "Проекты" : "Projects",
-    about: ru ? "Обо мне" : "About",
-    contact: ru ? "Контакты" : "Contact",
-    wired: "WIRED TERMINAL",
-    "not-found": ru ? "Путь не найден" : "Path not found",
-  };
-  return <section className="content-panel"><p className="eyebrow">WIRED OS</p><h1>{titles[route.page] ?? titles["not-found"]}</h1><p>{ru ? "Раздел подготавливается." : "This section is being prepared."}</p></section>;
 }

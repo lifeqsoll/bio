@@ -1,4 +1,5 @@
 import { routeFor } from "../routing.js";
+import { PROFILE } from "../data/profile.js";
 
 const navItems = [
   ["terminal", { en: "Terminal", ru: "Терминал" }],
@@ -12,7 +13,7 @@ export default function Navigation({ lang, onLanguageChange, route }) {
   return (
     <header className="topbar">
       <a className="brand" href={routeFor("home")} aria-label="WIRED OS home">
-        lifeqsoll<span className="brand-mark"> / wired</span>
+        {PROFILE.identity.username}<span className="brand-mark"> / wired</span>
       </a>
       <nav className="nav-links" aria-label={label === "ru" ? "Основная навигация" : "Main navigation"}>
         {navItems.map(([page, names]) => (

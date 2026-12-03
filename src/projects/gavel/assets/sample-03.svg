@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+  <title id="title">Illustrative geometric room 03</title>
+  <rect width="640" height="400" fill="#dfe8e6"/><path d="M0 0h640v248H0z" fill="#c7d7d6"/><path d="M0 248 322 160l318 88v152H0z" fill="#9eb4b4"/>
+  <path d="M81 57h174v158H81z" fill="#eef0e8" stroke="#657e83" stroke-width="4"/><path d="M168 57v158M81 135h174" stroke="#82999c" stroke-width="3"/><path d="m96 69 141 0v136H96z" fill="#b6cbd0"/>
+  <path d="m237 69-72 136h72z" fill="#dae4df" opacity=".82"/><path d="M370 287h142v113H370z" fill="#536d73"/><path d="M353 284h176l-20-20H370z" fill="#71898d"/>
+  <path d="M405 307h77v70h-77z" fill="#bccac4"/><path d="M324 190 600 252M322 160 640 248M84 247 325 160" fill="none" stroke="#71898b" stroke-width="2"/>
+  <g fill="none" stroke="#4c6870" stroke-width="2"><circle cx="320" cy="252" r="11"/><path d="M290 252h60m-30-30v60M22 28h45m-45 0v45m551 284h42m0-42v42"/></g>
+</svg>
