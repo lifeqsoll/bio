@@ -33,4 +33,5 @@
 - Push target: `lifeqsoll/bio`, branch `wired/os`; the branch is pushed and tracks `origin/wired/os`.
 - GitHub Pages previously used legacy publishing from `main:/docs`. Its `build_type` is now `workflow`; the retained legacy `source` metadata is ignored in this mode.
 - `.github/workflows/deploy-pages.yml` builds and deploys `dist/` on pushes to `wired/os` and also enables manual dispatch. Pushes to `main` do not deploy this site; `main` remains the repository default branch.
-- The Pages source switch was made after the user explicitly requested it. The first push-triggered workflow run verifies the migration; deployment status is reported separately after Actions completes.
+- The Pages source switch was made after the user explicitly requested it. The first push-triggered workflow for commit `1e668018143c2bcdb71b961b0329cfdf7544e74d` completed successfully (build and deploy); the public URL returned the new Copland OS Vite entry and hashed assets.
+- The `github-pages` environment policy now allows only `wired/os`, so `main` cannot deploy through this workflow.
