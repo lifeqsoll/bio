@@ -45,15 +45,11 @@ The site does not run commands on the visitor's computer or transmit terminal in
 
 ## GitHub Pages
 
-The Vite build uses `base: "/bio/"` and outputs to `dist/`. `.github/workflows/deploy-pages.yml` is manual-only; pushing `wired/os` does not publish the site. GitHub only enables `workflow_dispatch` for workflows present on the default branch, so this branch's workflow must first be added to the default branch after the publishing change is approved.
+The Vite build uses `base: "/bio/"` and outputs to `dist/`. GitHub Pages uses the GitHub Actions publishing source. `.github/workflows/deploy-pages.yml` builds and deploys `dist/` when commits are pushed to `wired/os`; pushes to `main` do not publish this site. The workflow also supports manual dispatch after its first successful run.
 
-To publish after reviewing the branch:
+To publish an update, push it to `wired/os` and check **Actions → Deploy WIRED OS to GitHub Pages**. The workflow runs `npm ci`, `npm test` and `npm run build` before deploying the artifact.
 
-1. After approval, make the manual workflow available on the repository's default branch and set **Pages → Build and deployment → Source** to **GitHub Actions**.
-2. Open **Actions → Deploy WIRED OS to GitHub Pages**, select branch `wired/os`, and run the workflow.
-3. Wait for both the build and deploy jobs to finish. The site will be served at <https://lifeqsoll.github.io/bio/>.
-
-The workflow runs `npm ci`, `npm test` and `npm run build` before publishing. It is triggered only with `workflow_dispatch`; no automatic deployment is configured for pushes. The current Pages site is not changed by this branch. Review the diff before merging anything into `main`.
+The published URL is <https://lifeqsoll.github.io/bio/>. The repository's default branch remains `main`; its source files are not used for Pages publishing. To return Pages to the old source, change **Settings → Pages → Build and deployment → Source** back to branch `main` and `/docs`.
 
 ## Кратко по-русски
 
@@ -61,4 +57,4 @@ The workflow runs `npm ci`, `npm test` and `npm run build` before publishing. It
 
 Проектные приложения используют подготовленные демонстрационные данные. Терминал и файловая система работают только внутри браузера; системные команды хоста, реальные сетевые сканирования и inference моделей не запускаются. Музыкальный проигрыватель загружает официальный SoundCloud embed без автозапуска.
 
-Публикация через GitHub Pages настроена только вручную. Перед запуском workflow нужно после отдельного согласования добавить его в ветку по умолчанию и выбрать `wired/os` в **Actions**. Обычный `git push` ничего не публикует; текущая опубликованная версия этим изменением не меняется.
+GitHub Pages публикует сборку из `wired/os`: push в эту ветку запускает проверку, production-сборку и деплой. Push в `main` публикацию не запускает; ветка по умолчанию остаётся `main`.

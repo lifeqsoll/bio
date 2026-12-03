@@ -1,6 +1,6 @@
 # Copland OS Enterprise — Implementation Closeout
 
-**Status:** Implementation complete on the isolated `wired/os` branch. The user requested a Git push to that branch. GitHub Pages deployment and changes to `main` are not authorized.
+**Status:** Implementation is complete on `wired/os`. The user requested this branch to become the GitHub Pages publishing source; the Pages source setting now uses GitHub Actions. The default branch and its contents remain unchanged.
 
 ## Delivered
 
@@ -30,6 +30,7 @@
 
 ## Git and publishing
 
-- Push target: `lifeqsoll/bio`, branch `wired/os`.
-- The remote currently has `main` but no `wired/os` branch. The new branch is intentionally separate from the existing `main` history.
-- `.github/workflows/deploy-pages.yml` is manual-only. A normal branch push does not deploy. GitHub requires a `workflow_dispatch` workflow to exist on the default branch before it can be dispatched there, so making the workflow available to Pages requires a separately approved action.
+- Push target: `lifeqsoll/bio`, branch `wired/os`; the branch is pushed and tracks `origin/wired/os`.
+- GitHub Pages previously used legacy publishing from `main:/docs`. Its `build_type` is now `workflow`; the retained legacy `source` metadata is ignored in this mode.
+- `.github/workflows/deploy-pages.yml` builds and deploys `dist/` on pushes to `wired/os` and also enables manual dispatch. Pushes to `main` do not deploy this site; `main` remains the repository default branch.
+- The Pages source switch was made after the user explicitly requested it. The first push-triggered workflow run verifies the migration; deployment status is reported separately after Actions completes.
