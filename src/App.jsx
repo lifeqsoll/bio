@@ -1,5 +1,9 @@
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import AppShell from "./components/AppShell.jsx";
+import BootSequence from "./boot/BootSequence.jsx";
+import { getBrowserStorage, markBootComplete, shouldShowBoot } from "./boot/bootState.js";
+import SignalReadout from "./components/SignalReadout.jsx";
+import Spectrogram from "./components/Spectrogram.jsx";
 import { parseRoute, routeFor } from "./routing.js";
 
 function subscribe(onChange) {
@@ -15,14 +19,39 @@ export default function App() {
   const hash = useSyncExternalStore(subscribe, getHash, () => "");
   const route = parseRoute(hash);
   const [lang, setLang] = useState("en");
+  const [boot, setBoot] = useState(() => {
+    const active = shouldShowBoot(getBrowserStorage(window), window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    return { active, signalReady: !active, run: 0 };
+  });
   const navigate = useCallback((page, project) => {
     window.location.hash = routeFor(page, project).slice(1);
   }, []);
+  const finishBoot = useCallback(() => {
+    markBootComplete(getBrowserStorage(window));
+    setBoot((state) => ({ ...state, active: false, signalReady: true }));
+    navigate("terminal");
+  }, [navigate]);
+  const restartBoot = useCallback(() => {
+    setBoot((state) => ({ active: true, signalReady: false, run: state.run + 1 }));
+  }, []);
+  const activateSignal = useCallback(() => {
+    setBoot((state) => ({ ...state, signalReady: true }));
+  }, []);
+
+  useEffect(() => {
+    if (!boot.active && !window.location.hash) navigate("terminal");
+  }, [boot.active, navigate]);
 
   return (
-    <AppShell lang={lang} onLanguageChange={setLang} route={route} navigate={navigate}>
-      <RouteView route={route} lang={lang} navigate={navigate} />
-    </AppShell>
+    <>
+      <Spectrogram enabled={boot.signalReady} />
+      <div className="signal-veil" aria-hidden="true" />
+      <AppShell lang={lang} onLanguageChange={setLang} route={route} navigate={navigate} onReboot={restartBoot}>
+        <RouteView route={route} lang={lang} navigate={navigate} />
+      </AppShell>
+      <SignalReadout lang={lang} />
+      <BootSequence key={boot.run} active={boot.active} lang={lang} onComplete={finishBoot} onSignalReady={activateSignal} />
+    </>
   );
 }
 
