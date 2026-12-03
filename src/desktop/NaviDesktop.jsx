@@ -102,7 +102,7 @@ export default function NaviDesktop({ route, lang, onLanguageChange, onReboot, o
       <div className="desktop-grid" aria-hidden="true" />
       <IdentityPanel lang={lang} onOpen={open} />
       <SystemIndicators lang={lang} />
-      <div className="desktop-title"><span>COPLAND OS ENTERPRISE / NAVI</span><small>{lang === "ru" ? "БРАУЗЕРНАЯ ВИРТУАЛЬНАЯ СРЕДА" : "BROWSER VIRTUAL ENVIRONMENT"}</small></div>
+      <div className="desktop-title"><span>COPLAND OS ENTERPRISE / NAVI</span></div>
       <MechanicalEye reducedMotion={reducedMotion} lifecycle={lifecycle.current} />
       <RadialNavigation lang={lang} onOpen={open} onExpandedChange={setBranchesOpen} />
       <div className="desktop-side-readout"><span>SYS // 01</span><i />{lang === "ru" ? "СВЯЗЬ ЛОКАЛЬНАЯ" : "LOCAL SESSION"}</div>

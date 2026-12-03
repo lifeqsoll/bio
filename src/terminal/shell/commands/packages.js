@@ -1,16 +1,17 @@
 import { PROJECTS } from "../../../data/projects.js";
 import { APP_REGISTRY } from "../../../windows/apps.js";
 import { defineCommand, fail, localeOf } from "./shared.js";
+import { NAVI_CONFIG } from "../../../config/navi.js";
 
 function packageIndex() {
-  const entries = [{ name: "copland-os", version: "browser-local", title: "Copland OS Enterprise", kind: "virtual system", summary: "Browser-local desktop simulation; no host packages are managed." }];
+  const entries = [{ name: "copland-os", version: NAVI_CONFIG.version, title: "Copland OS Enterprise", kind: "system", summary: "Copland desktop and system applications." }];
   for (const app of APP_REGISTRY) {
     if (app.id === "menu") continue;
     const project = PROJECTS[app.id];
     const name = project?.id === "sysspectogram" ? "sys.spectogram" : `copland-${app.id}`;
     entries.push({
       name,
-      version: project ? (project.release.version ?? "development") : "browser-local",
+      version: project ? (project.release.version ?? "development") : NAVI_CONFIG.version,
       title: project?.name ?? app.title,
       kind: project ? "project application" : "system application",
       summary: app.summary,
@@ -22,8 +23,8 @@ function packageIndex() {
 
 function packageInfo(entry, locale) {
   const fields = locale === "ru"
-    ? [["Имя", entry.name], ["Версия", entry.version], ["Тип", entry.kind], ["Описание", entry.project?.purpose?.ru ?? entry.summary], ["Статус", entry.project?.status?.ru ?? "Установлено в виртуальной среде Copland"], ["Репозиторий", entry.project?.repository ?? "—"]]
-    : [["Name", entry.name], ["Version", entry.version], ["Type", entry.kind], ["Description", entry.project?.purpose?.en ?? entry.summary], ["Status", entry.project?.status?.en ?? "Present in the Copland virtual environment"], ["Repository", entry.project?.repository ?? "—"]];
+    ? [["Имя", entry.name], ["Версия", entry.version], ["Тип", entry.kind], ["Описание", entry.project?.purpose?.ru ?? entry.summary], ["Статус", entry.project?.status?.ru ?? "В Copland"], ["Репозиторий", entry.project?.repository ?? "—"]]
+    : [["Name", entry.name], ["Version", entry.version], ["Type", entry.kind], ["Description", entry.project?.purpose?.en ?? entry.summary], ["Status", entry.project?.status?.en ?? "Available in Copland"], ["Repository", entry.project?.repository ?? "—"]];
   return `${fields.map(([key, value]) => `${key}: ${value}`).join("\n")}\n`;
 }
 

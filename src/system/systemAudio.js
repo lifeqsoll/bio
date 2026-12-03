@@ -29,15 +29,18 @@ const soundNotes = Object.freeze({
 function readSettings() {
   try {
     const stored = JSON.parse(window.localStorage.getItem(PREF_KEY) || "{}");
-    return { enabled: stored.enabled !== false, volume: Math.min(1, Math.max(0, Number(stored.volume ?? 0.18))) };
-  } catch { return { enabled: true, volume: 0.18 }; }
+    const savedVolume = Number(stored.volume);
+    const oldDefault = stored.volumeCustom !== true && savedVolume === 0.18;
+    const volume = stored.volume == null || oldDefault ? 0.42 : Math.min(1, Math.max(0, Number.isFinite(savedVolume) ? savedVolume : 0.42));
+    return { enabled: stored.enabled !== false, volume, volumeCustom: stored.volumeCustom === true };
+  } catch { return { enabled: true, volume: 0.42, volumeCustom: false }; }
 }
 
 export function getSystemSoundSettings() { return readSettings(); }
 
 export function setSystemSoundSettings(next) {
   const current = readSettings();
-  const value = { enabled: next.enabled ?? current.enabled, volume: Math.min(1, Math.max(0, Number(next.volume ?? current.volume))) };
+  const value = { enabled: next.enabled ?? current.enabled, volume: Math.min(1, Math.max(0, Number(next.volume ?? current.volume))), volumeCustom: next.volume === undefined ? current.volumeCustom : true };
   try { window.localStorage.setItem(PREF_KEY, JSON.stringify(value)); } catch { /* retain the session preference */ }
   return value;
 }
@@ -65,7 +68,7 @@ export function playSystemSound(name) {
   if (context.state !== "running") return false;
   const start = context.currentTime + 0.012;
   const master = context.createGain();
-  master.gain.setValueAtTime(Math.max(0.0001, settings.volume * 0.11), start);
+  master.gain.setValueAtTime(Math.max(0.0001, settings.volume * 0.24), start);
   master.gain.exponentialRampToValueAtTime(0.0001, start + Math.min(1.1, soundNotes[name].length * 0.18));
   master.connect(context.destination);
   soundNotes[name].forEach((frequency, index) => {

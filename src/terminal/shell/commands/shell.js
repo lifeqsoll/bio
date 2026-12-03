@@ -21,7 +21,7 @@ function helpText(locale, services) {
     if (!groups.has(group)) groups.set(group, []);
     groups.get(group).push(command.name);
   }
-  const heading = locale === "ru" ? "Команды Copland OS (только браузерная виртуальная среда)" : "Copland OS commands (browser-local virtual environment only)";
+  const heading = locale === "ru" ? "Команды Copland OS" : "Copland OS commands";
   const lines = [heading];
   for (const [group, names] of groups) lines.push(`\n${group}:\n  ${names.join("  ")}`);
   lines.push(locale === "ru" ? "\nПодробности: man <команда> · <команда> --help" : "\nDetails: man <command> · <command> --help");
@@ -97,7 +97,7 @@ export function createShellUtilityCommands() {
   const commands = [];
   const add = (name, en, ru, run, flags = []) => commands.push(defineCommand(name, "shell", { en, ru }, run, { flags }));
 
-  add("help", "help [command] · List browser-local commands", "help [команда] · Список виртуальных команд", ({ args, session, services }) => {
+  add("help", "help [command] · List Copland commands", "help [команда] · Список команд Copland", ({ args, session, services }) => {
     const locale = localeOf(session, services);
     const map = commandMap(services);
     const record = map.get(args[0]);
@@ -111,7 +111,7 @@ export function createShellUtilityCommands() {
     if (!record) return fail(locale === "ru" ? `man: нет страницы для ${args[0] ?? ""}` : `man: no manual entry for ${args[0] ?? ""}`, 1);
     const usage = record.usage?.[locale] ?? record.usage?.en ?? record.name;
     const flags = record.flags?.length ? `\n\nOPTIONS\n  ${record.flags.join("\n  ")}` : "";
-    return { stdout: `${record.name.toUpperCase()}(1)\n\n${usage}${flags}\n\nThis command runs only inside Copland's browser-local virtual environment.\n` };
+    return { stdout: `${record.name.toUpperCase()}(1)\n\n${usage}${flags}\n` };
   });
   add("apropos", "apropos <keyword> · Search command help", "apropos <слово> · Поиск по справке", ({ args, session, services }) => {
     const query = args.join(" ").toLowerCase();
@@ -194,7 +194,7 @@ export function createShellUtilityCommands() {
       ? { stdout: "", stderr: "watch: completed the bounded three-snapshot preview\n" }
       : { stdout: outputs.join(""), stderr: "watch: completed the bounded three-snapshot preview\n" };
   }, ["-n", "--interval"]);
-  add("date", "date [-u] [format] · Show browser-local clock time", "date [-u] [формат] · Показать время браузера", ({ args, services }) => {
+  add("date", "date [-u] [format] · Show the local clock", "date [-u] [формат] · Показать местное время", ({ args, services }) => {
     const date = services.now?.() ?? new Date();
     const value = date instanceof Date ? date : new Date(date);
     if (args[0]?.startsWith("+")) return { stdout: `${args[0].slice(1).replaceAll("%Y", String(value.getUTCFullYear())).replaceAll("%m", String(value.getUTCMonth() + 1).padStart(2, "0")).replaceAll("%d", String(value.getUTCDate()).padStart(2, "0")).replaceAll("%H", String(value.getUTCHours()).padStart(2, "0")).replaceAll("%M", String(value.getUTCMinutes()).padStart(2, "0")).replaceAll("%S", String(value.getUTCSeconds()).padStart(2, "0"))}\n` };

@@ -47,7 +47,7 @@ export const PROJECTS = deepFreeze({
     ],
     limitations: [
       bilingual("Host ML is optional/experimental. Missing model artifacts leave the real host path metrics-only.", "ML хоста необязателен и экспериментален. При отсутствии артефактов моделей реальный путь хоста работает только с метриками."),
-      bilingual("The browser portfolio telemetry and scores are deterministic synthetic data; they do not collect visitor-host metrics or run ONNX/eBPF inference.", "Телеметрия и оценки в портфолио — детерминированные синтетические данные; они не собирают метрики компьютера посетителя и не запускают ONNX/eBPF inference."),
+      bilingual("Portfolio telemetry and scores are deterministic synthetic data; no host metrics or ONNX/eBPF inference are collected or run.", "Телеметрия и оценки портфолио — детерминированные синтетические данные; сбор метрик хоста и ONNX/eBPF inference не выполняются."),
       bilingual("The hosted repository demo is a synthetic v1.5.0 presentation and does not run host metrics, models, or Telegram actions.", "Размещённая демонстрация репозитория — синтетическая презентация v1.5.0; она не запускает метрики хоста, модели и действия Telegram."),
     ],
     goals: [
@@ -95,7 +95,7 @@ export const PROJECTS = deepFreeze({
     ],
     limitations: [
       bilingual("The portfolio workspace uses only prepared synthetic assets, services, findings, evidence, history, and reports; it does not scan targets or execute external tools.", "Рабочая среда портфолио использует только подготовленные синтетические активы, сервисы, находки, доказательства, историю и отчёты; она не сканирует цели и не запускает внешние инструменты."),
-      bilingual("Real tool execution in the source project is limited to explicitly authorized scope and is not part of this browser demo.", "Реальный запуск инструментов в исходном проекте ограничен явно авторизованной областью и не является частью браузерной демонстрации."),
+      bilingual("Real tool execution in the source project is limited to explicitly authorized scope and is not part of this portfolio demo.", "Реальный запуск инструментов в исходном проекте ограничен явно авторизованной областью и не входит в демо портфолио."),
     ],
     goals: [
       bilingual("Continue developing authorized assessment workflows, infrastructure intelligence, automation, and graph-based research views.", "Продолжать развивать авторизованные процессы оценки, сбор данных об инфраструктуре, автоматизацию и графовые представления исследований."),
@@ -142,7 +142,7 @@ export const PROJECTS = deepFreeze({
     ],
     limitations: [
       bilingual("Signals do not prove image authenticity or origin; outputs require manual review.", "Сигналы не доказывают подлинность или происхождение изображения; результаты требуют ручной проверки."),
-      bilingual("The portfolio contains fixed prepared examples; the Python model and analysis stages do not run in the browser.", "Портфолио содержит фиксированные подготовленные примеры; модель Python и этапы анализа не выполняются в браузере."),
+      bilingual("The portfolio contains fixed prepared examples; the Python model and analysis stages do not run here.", "Портфолио содержит фиксированные подготовленные примеры; модель Python и этапы анализа здесь не запускаются."),
     ],
     goals: [
       bilingual("Improve the research prototype and preserve its uncertainty-aware review workflow.", "Развивать исследовательский прототип и сохранять его процесс проверки с учётом неопределённости."),
@@ -188,7 +188,7 @@ export const PROJECTS = deepFreeze({
       bilingual("There is no complete Minecraft world or playable Minecraft-compatible PSP build in the audited revision.", "В проверенной ревизии нет полноценного мира Minecraft или играбельной совместимой с Minecraft сборки для PSP."),
       bilingual("Survival/Creative, crafting, entities, redstone, persistence, full historical gameplay systems, and complete compatibility remain unfinished.", "Survival/Creative, крафт, сущности, редстоун, сохранения, все исторические игровые системы и полная совместимость ещё не реализованы."),
       bilingual("Physical PSP-3000 validation was still pending in the audited repository status.", "В проверенном статусе репозитория физическая проверка на PSP-3000 ещё ожидалась."),
-      bilingual("The browser voxel scene is a concept illustration, not a PSP build or playable port.", "Браузерная воксельная сцена — иллюстрация концепции, а не сборка для PSP или играбельный порт."),
+      bilingual("The voxel scene is a concept illustration, not a PSP build or playable port.", "Воксельная сцена — иллюстрация концепции, а не сборка для PSP или играбельный порт."),
     ],
     goals: [
       bilingual("Reach gameplay parity with Minecraft 1.5.2, including survival/creative modes, crafting, entities, and redstone.", "Достичь соответствия игровым механикам Minecraft 1.5.2, включая survival/creative, крафт, сущности и редстоун."),

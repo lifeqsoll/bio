@@ -17,10 +17,10 @@ const projectApp = (id, title, symbol, size) => {
 
 export const APP_REGISTRY = [
   { id: "menu", title: "MENU", kind: "system", symbol: "launcher", size: { width: 540, height: 390 }, summary: "Application launcher" },
-  { id: "files", title: "COPLAND FILE NAVIGATOR", kind: "system", symbol: "files", size: { width: 860, height: 560 }, summary: "Shared browser-local virtual filesystem" },
+  { id: "files", title: "COPLAND FILE NAVIGATOR", kind: "system", symbol: "files", size: { width: 860, height: 560 }, summary: "Copland File Navigator and shared VFS" },
   { id: "file-viewer", title: "DOCUMENT VIEWER", kind: "system", symbol: "document", size: { width: 700, height: 540 }, summary: "Text, Markdown, JSON and image viewer" },
-  { id: "terminal", title: "KITTY / TTY-1", kind: "system", symbol: "terminal", size: { width: 700, height: 470 }, summary: "Safe browser-local command interface" },
-  { id: "monitor", title: "SYSTEM MONITOR", kind: "system", symbol: "monitor", size: { width: 780, height: 540 }, summary: "Virtual processes, logs and browser measurements" },
+  { id: "terminal", title: "KITTY / TTY-1", kind: "system", symbol: "terminal", size: { width: 700, height: 470 }, summary: "Copland command interface" },
+  { id: "monitor", title: "SYSTEM MONITOR", kind: "system", symbol: "monitor", size: { width: 780, height: 540 }, summary: "Copland processes, logs and available session metrics" },
   { id: "media", title: "MEDIA PLAYER", kind: "system", symbol: "media", size: { width: 520, height: 360 }, summary: "Configured local media playback" },
   { id: "profile", title: "USER RECORD", kind: "system", symbol: "emblem", size: { width: 560, height: 470 }, summary: "Public identity, interests and achievements" },
   { id: "data", title: "DATA / INDEX", kind: "system", symbol: "data", size: { width: 720, height: 510 }, summary: "Skills, projects and verified information" },

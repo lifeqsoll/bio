@@ -7,7 +7,7 @@ export const NAVI_CONFIG = Object.freeze({
   systemName: "COPLAND OS ENTERPRISE",
   systemMark: "NAVI PERSONAL COMPUTER",
   computerName: "NAVI",
-  version: "0.9.0 / BROWSER ENVIRONMENT",
+  version: "0.9.0",
   hostname: "wired",
   username: nickname,
   publicIdentity: username,

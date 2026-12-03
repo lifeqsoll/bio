@@ -96,9 +96,7 @@ const PRESENTATION = {
       terminal: "Terminal",
       compositor: "Wayland compositor",
       desktopShell: "Desktop shell",
-      runtime: "Virtual environment",
     },
-    runtimeDescription: "Browser simulation",
   },
   ru: {
     title: "ИДЕНТИФИКАЦИЯ ПОЛЬЗОВАТЕЛЯ",
@@ -125,9 +123,7 @@ const PRESENTATION = {
       terminal: "Терминал",
       compositor: "Wayland-композитор",
       desktopShell: "Оболочка рабочего стола",
-      runtime: "Виртуальная среда",
     },
-    runtimeDescription: "Браузерная симуляция",
   },
 };
 
@@ -176,10 +172,5 @@ export function getProfilePresentation(locale = "en", profile = PROFILE) {
       { id: "about", title: labels.sections.about, body: profile.about[lang] },
       { id: "research", title: labels.sections.research, body: profile.research[lang] },
     ],
-    runtime: {
-      label: labels.fields.runtime,
-      name: "Copland OS Enterprise",
-      description: labels.runtimeDescription,
-    },
   };
 }

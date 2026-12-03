@@ -4,8 +4,8 @@ export const GAVEL_DISCLOSURE = Object.freeze({
 });
 
 export const GAVEL_LIMITATIONS = Object.freeze({
-  en: "This browser only displays authored sample records. The Python analysis and OpenCLIP model are not run in the browser; every signal and fusion note below is a prepared result, not a fresh inference.",
-  ru: "Этот браузер показывает только подготовленные записи примеров. Анализ Python и модель OpenCLIP здесь не запускаются; каждый сигнал и пояснение объединения ниже подготовлены заранее и не являются новым inference.",
+  en: "This demo displays authored sample records. The Python analysis and OpenCLIP model do not run here; every signal and fusion note below is a prepared result, not a fresh inference.",
+  ru: "Демо показывает подготовленные записи примеров. Анализ Python и модель OpenCLIP здесь не запускаются; каждый сигнал и пояснение объединения ниже подготовлены заранее и не являются новым inference.",
 });
 
 const source = "prepared-case-record";

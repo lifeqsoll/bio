@@ -22,9 +22,8 @@ export default function SystemIndicators({ lang }) {
   const seconds = String(uptime % 60).padStart(2, "0");
   return (
     <div className="system-indicators">
-      <div className="system-status" aria-label={lang === "ru" ? "Виртуальный статус системы" : "Virtual system status"}><span><i /> NAVI / ACTIVE</span><span>SESSION {hours}:{minutes}:{seconds}</span></div>
+      <div className="system-status" aria-label={lang === "ru" ? "Состояние NAVI" : "NAVI session status"}><span><i /> NAVI / ACTIVE</span><span>SESSION {hours}:{minutes}:{seconds}</span></div>
       <div className="system-clock"><span>{formatDate(now, lang)}</span><strong>{formatTime(now, lang)}</strong></div>
-      <span className="indicator-tag">VIRTUAL<br />ENVIRONMENT</span>
     </div>
   );
 }

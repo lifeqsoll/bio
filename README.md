@@ -38,7 +38,7 @@ The site does not run commands on the visitor's computer or transmit terminal in
 - `src/data/profile.js` — confirmed personal details and localization labels.
 - `src/data/projects.js` — project descriptions, implementation status and references.
 - `src/desktop/`, `src/windows/`, `src/components/icons/` — desktop, window manager and icon system.
-- `src/terminal/`, `src/filesystem/` — terminal engine and browser virtual filesystem.
+- `src/terminal/`, `src/filesystem/` — terminal engine and shared virtual filesystem.
 - `src/projects/` — independent project demonstrations.
 - `src/system/`, `src/audio/`, `src/wired/` — lifecycle, local system sounds, music embed and story state.
 - `docs/repository-audit.md` — source-based audit notes for the four project repositories.

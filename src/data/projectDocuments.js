@@ -8,14 +8,14 @@ function projectSections(project) {
   const features = text(bullets(project.implemented, "en"), bullets(project.implemented, "ru"));
   const roadmap = text(bullets(project.goals, "en"), bullets(project.goals, "ru"));
   return {
-    "README.md": `# ${project.name}\n\n${text(`${project.purpose.en}\n\n**Current status:** ${project.status.en}\n\n**Current work:** ${project.currentWork.en}\n\n**Implemented foundations:**\n${bullets(project.implemented, "en")}\n\n**Browser demonstration:** ${project.limitations[project.limitations.length - 1].en}`, `${project.purpose.ru}\n\n**Текущий статус:** ${project.status.ru}\n\n**Текущая работа:** ${project.currentWork.ru}\n\n**Реализованные основы:**\n${bullets(project.implemented, "ru")}\n\n**Браузерная демонстрация:** ${project.limitations[project.limitations.length - 1].ru}`)}\n\nRepository: ${project.repository}\n`,
+    "README.md": `# ${project.name}\n\n${text(`${project.purpose.en}\n\n**Current status:** ${project.status.en}\n\n**Current work:** ${project.currentWork.en}\n\n**Implemented foundations:**\n${bullets(project.implemented, "en")}\n\n**Portfolio demo:** ${project.limitations[project.limitations.length - 1].en}`, `${project.purpose.ru}\n\n**Текущий статус:** ${project.status.ru}\n\n**Текущая работа:** ${project.currentWork.ru}\n\n**Реализованные основы:**\n${bullets(project.implemented, "ru")}\n\n**Демо портфолио:** ${project.limitations[project.limitations.length - 1].ru}`)}\n\nRepository: ${project.repository}\n`,
     "ARCHITECTURE.md": `# Architecture\n\n${text(bullets(project.architecture, "en"), bullets(project.architecture, "ru"))}`,
     "FEATURES.md": `# Implemented foundations and limitations\n\n${features}\n\n### Limitations / Ограничения\n\n${text(bullets(project.limitations, "en"), bullets(project.limitations, "ru"))}`,
-    "DEMO.md": `# Browser demonstration\n\n${text(project.limitations.map((item) => item.en).join("\n\n"), project.limitations.map((item) => item.ru).join("\n\n"))}`,
+    "DEMO.md": `# Portfolio demo\n\n${text(project.limitations.map((item) => item.en).join("\n\n"), project.limitations.map((item) => item.ru).join("\n\n"))}`,
     "technology-stack.md": `# Technology stack\n\n${text(project.technologies.join(", "), project.technologies.join(", "))}\n\n${project.technologiesNote ? text(project.technologiesNote.en, project.technologiesNote.ru) : ""}`,
     "ROADMAP.md": `# Development goals\n\n${roadmap}\n`,
     "links.json": json({ repository: project.repository, demo: project.demo.url, release: project.release.url, auditedRevision: project.revision }),
-    "launch.app": `application=${project.id}\nname=${project.name}\nmode=browser-local-demonstration\n`,
+    "launch.app": `application=${project.id}\nname=${project.name}\nmode=local-demonstration\n`,
   };
 }
 

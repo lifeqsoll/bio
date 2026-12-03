@@ -1,6 +1,6 @@
 export const RUSTCRAFT_DEMO_COPY = Object.freeze({
-  en: "CONCEPT ILLUSTRATION / This browser scene is not a PSP build and not a Minecraft world.",
-  ru: "ИЛЛЮСТРАЦИЯ КОНЦЕПЦИИ / Эта сцена в браузере не является сборкой для PSP и не является миром Minecraft.",
+  en: "CONCEPT ILLUSTRATION / Not a PSP build or Minecraft world.",
+  ru: "ИЛЛЮСТРАЦИЯ КОНЦЕПЦИИ / Не сборка для PSP и не мир Minecraft.",
 });
 
 function clamp(value, minimum, maximum) {
@@ -52,7 +52,7 @@ export function createConceptWorld(seed = 17, region = {}) {
 
   return {
     kind: "concept-illustration",
-    label: "DETERMINISTIC BROWSER CONCEPT · NOT PROJECT RUNTIME",
+    label: "VOXEL CONCEPT · NOT PROJECT RUNTIME",
     seed: normalizedSeed,
     region: { chunkX, chunkZ, columns, rows, chunkSize },
     chunks,

@@ -169,7 +169,7 @@ function FileNavigatorApp({ lang, onOpen }) {
       }
       const node = vfs.writeFile(joinPath(cwd, safeName), content, { mimeType: file.type || "text/plain" });
       setSelected(node.path);
-      setMessage(ru ? "Выбранный файл сохранён только в браузерной VFS." : "Selected file saved to the browser VFS only.");
+      setMessage(ru ? "Файл сохранён в Copland VFS." : "File saved to Copland VFS.");
     } catch (error) { setMessage(error.message); }
   };
 
@@ -256,8 +256,8 @@ function FileNavigatorApp({ lang, onOpen }) {
     {dialog && <div className="files-dialog-backdrop" role="presentation"><form className="files-dialog" role="dialog" aria-modal="true" onSubmit={dialog.mode === "delete" ? (event) => { event.preventDefault(); performDelete(); } : dialog.mode === "reset" ? (event) => { event.preventDefault(); vfs.reset(); setSelected(""); setDialog(null); setMessage(ru ? "Пользовательские файлы очищены." : "User files cleared."); } : submitDialog}>
       <h3>{dialogTitle(dialog.mode, ru)}</h3>
       {["new-file", "new-folder", "rename", "copy"].includes(dialog.mode) && <label>{ru ? "Имя" : "Name"}<input autoFocus value={dialog.name} onChange={(event) => setDialog({ ...dialog, name: event.target.value })} /></label>}
-      {dialog.mode === "delete" && <p>{ru ? "Удалить пользовательский объект и его содержимое из браузерной VFS?" : "Delete this user-created item and its contents from the browser VFS?"}</p>}
-      {dialog.mode === "reset" && <p>{ru ? "Это удалит только пользовательские файлы виртуальной среды." : "This removes only user-created virtual files."}</p>}
+      {dialog.mode === "delete" && <p>{ru ? "Удалить пользовательский объект и его содержимое из Copland VFS?" : "Delete this user-created item and its contents from Copland VFS?"}</p>}
+      {dialog.mode === "reset" && <p>{ru ? "Будут удалены только пользовательские файлы Copland." : "Only user-created Copland files will be removed."}</p>}
       <div><button type="button" onClick={() => setDialog(null)}>{ru ? "ОТМЕНА" : "CANCEL"}</button><button type="submit">{ru ? "ПОДТВЕРДИТЬ" : "CONFIRM"}</button></div>
     </form></div>}
   </section>;

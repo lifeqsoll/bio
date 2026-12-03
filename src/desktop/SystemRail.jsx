@@ -56,7 +56,7 @@ export default function SystemRail({ onOpen, lang, windows = [], activeId, onWin
       })}
       <span className="rail-session"><i /> {ru ? "СЕАНС" : "SESSION"}</span>
       <span className="rail-version">V.01</span>
-      <button className="rail-hide-toggle" type="button" onClick={() => toggle(true)} aria-label={ru ? "Скрыть левую панель" : "Auto-hide left dock"} title={ru ? "Скрыть панель" : "Auto-hide dock"}>‹</button>
+      <button className="rail-hide-toggle" type="button" onClick={(event) => { event.currentTarget.blur(); toggle(true); }} aria-label={ru ? "Скрыть левую панель" : "Hide left dock"} title={ru ? "Скрыть панель" : "Hide dock"}>‹</button>
     </aside>
     {hidden && <button className="rail-reveal" type="button" onClick={() => { toggle(false); setExpanded(true); }} aria-label={ru ? "Показать левую панель" : "Show left dock"} title={ru ? "Показать панель" : "Show dock"}>›</button>}
     </>

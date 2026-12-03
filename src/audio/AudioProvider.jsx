@@ -5,9 +5,18 @@ import { unlockSystemAudio } from "../system/systemAudio.js";
 
 const AudioContext = createContext(null);
 const WIDGET_EVENTS = ["READY", "PLAY", "PAUSE", "FINISH", "PLAY_PROGRESS", "ERROR"];
+const DEFAULT_MUSIC_VOLUME = 0.9;
 
 function readPreference(key, fallback) {
   try { return window.localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+}
+
+function readMusicVolume() {
+  const stored = readPreference("copland-volume-v1", null);
+  if (stored === null) return DEFAULT_MUSIC_VOLUME;
+  const parsed = Number(stored);
+  if (parsed === 0.65 && readPreference("copland-volume-custom-v1", "false") !== "true") return DEFAULT_MUSIC_VOLUME;
+  return Number.isFinite(parsed) ? Math.min(1, Math.max(0, parsed)) : DEFAULT_MUSIC_VOLUME;
 }
 
 export function AudioProvider({ children }) {
@@ -18,7 +27,14 @@ export function AudioProvider({ children }) {
   const durationRef = useRef(0);
   const [status, setStatus] = useState("loading");
   const [playing, setPlaying] = useState(false);
-  const [volume, setVolume] = useState(() => Math.min(1, Math.max(0, Number(readPreference("copland-volume-v1", "0.65")))));
+  const [volume, setVolumeState] = useState(readMusicVolume);
+  const setVolume = useCallback((nextValue) => {
+    const numeric = Number(typeof nextValue === "function" ? nextValue(volume) : nextValue);
+    if (!Number.isFinite(numeric)) return;
+    const next = Math.min(1, Math.max(0, numeric));
+    setVolumeState(next);
+    try { window.localStorage.setItem("copland-volume-custom-v1", "true"); } catch { /* session-only preference */ }
+  }, [volume]);
   const [muted, setMuted] = useState(() => readPreference("copland-muted-v1", "false") === "true");
   const [repeat, setRepeat] = useState(() => readPreference("copland-repeat-v1", "false") === "true");
   const [duration, setDuration] = useState(0);
@@ -114,7 +130,7 @@ export function AudioProvider({ children }) {
   }, [togglePlayback]);
 
   const value = useMemo(() => ({ status, source: MEDIA_CONFIG.trackUrl, failed: status === "error", playing, volume, setVolume, muted, setMuted, repeat, setRepeat, duration, position, track, togglePlayback, seek, preview }), [status, playing, volume, muted, repeat, duration, position, track, togglePlayback, seek, preview]);
-  return <AudioContext.Provider value={value}>{children}<iframe ref={iframeRef} className="soundcloud-widget-embed" title="SoundCloud player: Bôa — Duvet" allow="autoplay" scrolling="no" frameBorder="no" src={getSoundCloudEmbedUrl(MEDIA_CONFIG.trackUrl)} /></AudioContext.Provider>;
+  return <AudioContext.Provider value={value}>{children}<iframe ref={iframeRef} className="soundcloud-widget-embed" title="SoundCloud audio transport" aria-hidden="true" tabIndex={-1} allow="autoplay" scrolling="no" frameBorder="no" src={getSoundCloudEmbedUrl(MEDIA_CONFIG.trackUrl)} /></AudioContext.Provider>;
 }
 
 export function useAudio() {

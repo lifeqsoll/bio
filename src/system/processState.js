@@ -24,12 +24,12 @@ export function getCommunicationChannels({ windows = [], bootStage = "ready", me
   const initializing = bootStage !== "ready";
   const audio = mediaStatus === "unavailable" ? "source not configured" : mediaStatus === "error" ? "source error" : "ready";
   return [
-    { id: "KERNEL", status: "ready", detail: "browser runtime" },
+    { id: "KERNEL", status: "ready", detail: "Copland core" },
     { id: "DISPLAY", status: initializing ? "initializing" : "ready", detail: "SVG/CSS desktop compositor" },
-    { id: "VFS", status: storagePersistent ? "persistent" : "memory only", detail: storagePersistent ? "browser local storage" : "storage unavailable; session data only" },
+    { id: "VFS", status: storagePersistent ? "persistent" : "memory only", detail: storagePersistent ? "persistent local storage" : "storage unavailable; session data only" },
     { id: "IPC", status: "ready", detail: count + " virtual windows" },
     { id: "AUDIO", status: audio, detail: audio === "ready" ? "shared media element" : "no active playback" },
-    { id: "SESSION", status: hidden ? "suspended" : initializing ? "starting" : "active", detail: hidden ? "document hidden" : "browser-local session" },
+    { id: "SESSION", status: hidden ? "suspended" : initializing ? "starting" : "active", detail: hidden ? "document hidden" : "local session" },
     { id: "WIRED", status: "simulated / local", detail: "fictional channel; no external discovery" },
     { id: "APPLICATIONS", status: initializing ? "initializing" : "ready", detail: count + " virtual windows" },
   ];

@@ -44,8 +44,6 @@ function profileLines(locale) {
     ...projects.flatMap((project) => [terminalField(project.name, valueOf(project.currentWork, locale)), ""]),
     terminalSection(contacts.title),
     ...contacts.items.map((item) => terminalField(item.label, item.value)),
-    "",
-    terminalField(view.runtime.name, view.runtime.description),
   ];
   return lines;
 }
@@ -56,9 +54,9 @@ function renderWhoami(locale, columns) {
 
 function renderFetch(locale, session, services) {
   const text = locale === "ru" ? {
-    copland: "COPLAND OS", owner: "СРЕДА РАЗРАБОТКИ", ownerShort: "МОЯ СРЕДА", system: "Система", host: "Среда", desktop: "Рабочий стол", shell: "Оболочка", terminal: "Терминал", tty: "Сеанс", uptime: "Время работы", windows: "Окна", applications: "Приложения", memory: "Память JS", memoryShort: "Память", dimensions: "Размер TTY", theme: "Тема", language: "Язык интерфейса", os: "ОС", editor: "Редактор", languages: "Языки", work: "В разработке", memoryUnavailable: "не предоставляется браузером", browser: "Сессия браузера", active: "активно", toolsShort: "Инструменты", codeShort: "Код", workShort: "Работа",
+    copland: "COPLAND OS", owner: "СРЕДА РАЗРАБОТКИ", ownerShort: "МОЯ СРЕДА", system: "Система", desktop: "Рабочий стол", shell: "Оболочка", terminal: "Терминал", tty: "Сеанс", uptime: "Время работы", windows: "Окна", applications: "Приложения", memory: "Память JS", memoryShort: "Память", dimensions: "Размер TTY", theme: "Тема", language: "Язык интерфейса", os: "ОС", editor: "Редактор", languages: "Языки", work: "В разработке", memoryUnavailable: "не предоставляется в этой сессии", active: "активно", toolsShort: "Инструменты", codeShort: "Код", workShort: "Работа",
   } : {
-    copland: "COPLAND OS", owner: "OWNER DEVELOPMENT ENVIRONMENT", ownerShort: "OWNER ENV", system: "System", host: "Host", desktop: "Desktop", shell: "Shell", terminal: "Terminal", tty: "Session", uptime: "Uptime", windows: "Windows", applications: "Applications", memory: "JS memory", memoryShort: "Memory", dimensions: "TTY size", theme: "Theme", language: "Interface", os: "OS", editor: "Editor", languages: "Languages", work: "Currently working on", memoryUnavailable: "not exposed by browser", browser: "Browser session", active: "active", toolsShort: "Tools", codeShort: "Code", workShort: "Work",
+    copland: "COPLAND OS", owner: "OWNER DEVELOPMENT ENVIRONMENT", ownerShort: "OWNER ENV", system: "System", desktop: "Desktop", shell: "Shell", terminal: "Terminal", tty: "Session", uptime: "Uptime", windows: "Windows", applications: "Applications", memory: "JS memory", memoryShort: "Memory", dimensions: "TTY size", theme: "Theme", language: "Interface", os: "OS", editor: "Editor", languages: "Languages", work: "Currently working on", memoryUnavailable: "not exposed in this session", active: "active", toolsShort: "Tools", codeShort: "Code", workShort: "Work",
   };
   const env = PROFILE.developmentEnvironment;
   const processes = (() => { try { return services.getProcesses?.() ?? []; } catch { return []; } })();
@@ -85,7 +83,6 @@ function renderFetch(locale, session, services) {
       terminalField(text.system, "Copland OS Enterprise", 7),
       terminalField(text.desktop, "NAVI · Copland Shell", 7),
       terminalField(text.terminal, "Kitty-inspired / xterm.js", 7),
-      terminalField(text.host, text.browser, 7),
       terminalField(text.tty, `${session.id.toUpperCase()} · ${elapsed}`, 7),
       terminalField(text.windows, `${processes.length} open · ${running} ${text.active}`, 7),
       terminalField(text.memoryShort, measured, 7),
@@ -104,7 +101,6 @@ function renderFetch(locale, session, services) {
     terminalRule(),
     terminalSection(text.copland),
     terminalField(text.system, "Copland OS Enterprise"),
-    terminalField(text.host, text.browser),
     terminalField(text.desktop, "NAVI"),
     terminalField(text.shell, "Copland Shell"),
     terminalField(text.terminal, "Kitty-inspired / xterm.js"),
@@ -151,24 +147,24 @@ export function createInformationCommands() {
   add("id", "id · Show the virtual user and groups", "id · Показать виртуального пользователя и группы", ({ session }) => ({ stdout: `uid=1000(${session.env.USER}) gid=1000(users) groups=1000(users)\n` }));
   add("groups", "groups · Show virtual groups", "groups · Показать виртуальные группы", ({ session }) => ({ stdout: `${session.env.USER} : users\n` }));
   add("hostname", "hostname · Show the virtual hostname", "hostname · Показать виртуальное имя узла", () => ({ stdout: "copland\n" }));
-  add("hostnamectl", "hostnamectl · Show virtual host information", "hostnamectl · Показать сведения о виртуальном узле", () => ({ stdout: " Static hostname: copland\n Operating System: Copland OS Enterprise (browser simulation)\n Kernel: Browser runtime\n" }));
-  add("uname", "uname [-a] · Show virtual runtime information", "uname [-a] · Показать сведения о виртуальной среде", ({ args }) => ({ stdout: args.includes("-a") ? "CoplandOS copland BrowserRuntime x86_64 browser-simulation\n" : "CoplandOS\n" }), ["-a"]);
-  add("arch", "arch · Show virtual architecture label", "arch · Показать метку виртуальной архитектуры", () => ({ stdout: "browser-simulation\n" }));
+  add("hostnamectl", "hostnamectl · Show Copland system information", "hostnamectl · Показать сведения о Copland", () => ({ stdout: " Static hostname: copland\n Operating System: Copland OS Enterprise\n Kernel: Copland Shell\n" }));
+  add("uname", "uname [-a] · Show Copland system information", "uname [-a] · Показать сведения о Copland", ({ args }) => ({ stdout: args.includes("-a") ? "CoplandOS copland CoplandShell x86_64\n" : "CoplandOS\n" }), ["-a"]);
+  add("arch", "arch · Show system architecture", "arch · Показать архитектуру системы", () => ({ stdout: "x86_64\n" }));
   add("uptime", "uptime · Show this shell session's elapsed time", "uptime · Показать время работы этой сессии", ({ session, services }) => {
     const now = services.now?.() ?? new Date();
     const nowMs = now instanceof Date ? now.getTime() : Number(now);
     return { stdout: elapsedLabel(nowMs - (session.startedAt ?? nowMs), localeOf(session, services)) + "\n" };
   });
-  add("free", "free [-h] · Show exposed browser memory measurement or unavailable", "free [-h] · Показать доступную память браузера или отметить её недоступность", ({ services }) => {
+  add("free", "free [-h] · Show the available JS heap measurement", "free [-h] · Показать доступную метрику JS heap", ({ services }) => {
     const bytes = services.performance?.memory?.usedJSHeapSize;
-    if (!Number.isFinite(bytes)) return { stdout: "Browser JavaScript heap measurement unavailable. Host memory is not queried.\n" };
+    if (!Number.isFinite(bytes)) return { stdout: "JS heap measurement unavailable.\n" };
     const mib = (bytes / 1048576).toFixed(1);
-    return { stdout: `Browser JavaScript heap (used): ${mib} MiB\nHost memory: not queried\n` };
+    return { stdout: `JS heap used: ${mib} MiB\n` };
   }, ["-h"]);
   add("locale", "locale · Show this shell language", "locale · Показать язык оболочки", ({ session, services }) => ({ stdout: `LANG=${session.env.LANG}\nLC_MESSAGES=${localeOf(session, services)}\n` }));
   add("tty", "tty · Show the virtual terminal name", "tty · Показать имя виртуального терминала", ({ session }) => ({ stdout: `/dev/${session.id}\n` }));
   add("stty", "stty size · Show virtual terminal dimensions", "stty size · Показать размер виртуального терминала", ({ session }) => ({ stdout: argsSize(session) }));
-  add("getconf", "getconf LONG_BIT · Show a virtual runtime setting", "getconf LONG_BIT · Показать настройку виртуальной среды", ({ args }) => ({ stdout: args[0] === "LONG_BIT" ? "64\n" : "Unsupported virtual setting.\n", exitCode: args[0] === "LONG_BIT" ? 0 : 2 }));
+  add("getconf", "getconf LONG_BIT · Show a system setting", "getconf LONG_BIT · Показать системную настройку", ({ args }) => ({ stdout: args[0] === "LONG_BIT" ? "64\n" : "Unsupported setting.\n", exitCode: args[0] === "LONG_BIT" ? 0 : 2 }));
   return commands;
 }
 

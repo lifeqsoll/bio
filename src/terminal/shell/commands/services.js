@@ -4,7 +4,7 @@ import { PROFILE } from "../../../data/profile.js";
 const VIRTUAL_MODULES = ["copland_core", "copland_vfs", "copland_display", "copland_wired"];
 
 function formatUnit(unit) {
-  if (!unit) return "Unit not found in the virtual service registry.\n";
+  if (!unit) return "Unit not found in the Copland service registry.\n";
   return `● ${unit.name} - ${unit.description}\n     Loaded: ${unit.load}\n     Active: ${unit.activeState} (${unit.subState})\n     Main PID: ${unit.pid ?? "none"} (virtual)\n`;
 }
 
@@ -50,13 +50,13 @@ function localLogs({ args, services, signal }) {
     const unit = String(args[unitIndex + 1] ?? "").replace(/\.service$/, "").replace(/^copland-/, "");
     records = records.filter((record) => `${record.source} ${record.channel} ${record.message}`.toLowerCase().includes(unit.toLowerCase()));
   }
-  if (!records.length && args.includes("-b")) return { stdout: "No local events recorded for this virtual boot.\n" };
+  if (!records.length && args.includes("-b")) return { stdout: "No local startup events recorded.\n" };
   return { stdout: `${records.slice(-count).map(formatRecord).join("\n")}\n` };
 }
 
 function runSystemctl({ args, services }) {
   const registry = services.serviceRegistry;
-  if (!registry) return fail("systemctl: virtual service registry unavailable", 1);
+  if (!registry) return fail("systemctl: service registry unavailable", 1);
   const [action = "list-units", name] = args;
   if (["list-units", "list", "--type=service"].includes(action)) {
     return { stdout: `${registry.listUnits().map((unit) => `${unit.load.padEnd(17)} ${unit.activeState.padEnd(8)} ${unit.subState.padEnd(10)} ${unit.name} - ${unit.description}`).join("\n")}\n` };
@@ -102,36 +102,36 @@ function runVirtualSystemCommand({ name, args, session, services }) {
     const rows = services.systemLog?.getRecords?.().filter((record) => ["BOOT", "KERNEL", "DISPLAY", "INPUT"].includes(record.channel)) ?? [];
     return { stdout: `${rows.slice(-100).map(formatRecord).join("\n") || "No virtual kernel messages recorded."}\n` };
   }
-  if (name === "lsmod") return { stdout: `Virtual module labels\n${VIRTUAL_MODULES.map((module) => `  ${module}`).join("\n")}\n\nNo host kernel modules are read.\n` };
+  if (name === "lsmod") return { stdout: `Copland modules\n${VIRTUAL_MODULES.map((module) => `  ${module}`).join("\n")}\n` };
   if (name === "loginctl") {
     const action = args[0] ?? "list-sessions";
-    if (action === "list-sessions") return { stdout: `SESSION UID USER SEAT TTY\n      1 1000 ${PROFILE.identity.nickname} - tty1\n\n1 browser-local virtual session\n` };
-    if (action === "show-session") return { stdout: `Id=1\nName=${session.env.USER}\nTTY=${session.id}\nRemote=no\nService=copland-browser-session\n` };
+    if (action === "list-sessions") return { stdout: `SESSION UID USER SEAT TTY\n      1 1000 ${PROFILE.identity.nickname} - tty1\n\n1 Copland session\n` };
+    if (action === "show-session") return { stdout: `Id=1\nName=${session.env.USER}\nTTY=${session.id}\nRemote=no\nService=copland-session\n` };
     return fail("loginctl: supported forms are list-sessions and show-session 1", 2);
   }
   if (name === "reboot") {
-    if (typeof services.reboot !== "function") return fail("reboot: virtual boot controller is unavailable", 1);
+    if (typeof services.reboot !== "function") return fail("reboot: startup controller is unavailable", 1);
     services.reboot();
-    return { stdout: locale === "ru" ? "Перезапуск виртуальной среды Copland запрошен. Устройство посетителя не затрагивается.\n" : "Virtual Copland restart requested. The visitor's device is not affected.\n" };
+    return { stdout: locale === "ru" ? "Перезапуск Copland запрошен.\n" : "Copland restart requested.\n" };
   }
   if (name === "shutdown") {
     session.shutdownRequested = true;
     services.shutdown?.();
-    return { stdout: locale === "ru" ? "Завершение виртуальной сессии Copland запрошено; устройство не затрагивается.\n" : "Virtual Copland session shutdown requested; the device is not affected.\n" };
+    return { stdout: locale === "ru" ? "Завершение Copland запрошено.\n" : "Copland shutdown requested.\n" };
   }
   return null;
 }
 
 export function createServiceCommands() {
   const commands = [];
-  commands.push(defineCommand("systemctl", "services", { en: "systemctl [status|list-units|start|stop|restart] UNIT · Manage virtual services", ru: "systemctl [status|list-units|start|stop|restart] UNIT · Управлять виртуальными службами" }, runSystemctl, { flags: ["status", "list-units", "start", "stop", "restart"] }));
-  commands.push(defineCommand("service", "services", { en: "service UNIT [status|start|stop|restart] · Manage one virtual service", ru: "service UNIT [status|start|stop|restart] · Управлять виртуальной службой" }, ({ args, ...context }) => runSystemctl({ ...context, args: [args[1] ?? "status", args[0]] })));
+  commands.push(defineCommand("systemctl", "services", { en: "systemctl [status|list-units|start|stop|restart] UNIT · Manage Copland services", ru: "systemctl [status|list-units|start|stop|restart] UNIT · Управлять службами Copland" }, runSystemctl, { flags: ["status", "list-units", "start", "stop", "restart"] }));
+  commands.push(defineCommand("service", "services", { en: "service UNIT [status|start|stop|restart] · Manage one Copland service", ru: "service UNIT [status|start|stop|restart] · Управлять службой Copland" }, ({ args, ...context }) => runSystemctl({ ...context, args: [args[1] ?? "status", args[0]] })));
   commands.push(defineCommand("journalctl", "services", { en: "journalctl [-b] [-u UNIT] [-n N] [-f] · Read local Copland event records", ru: "journalctl [-b] [-u UNIT] [-n N] [-f] · Читать локальные события Copland" }, localLogs, { flags: ["-b", "-u", "-n", "-f"] }));
-  commands.push(defineCommand("dmesg", "services", { en: "dmesg · Show recorded virtual boot and display events", ru: "dmesg · Показать записи виртуальной загрузки и экрана" }, (context) => runVirtualSystemCommand({ ...context, name: "dmesg" })));
-  commands.push(defineCommand("lsmod", "services", { en: "lsmod · List named virtual modules", ru: "lsmod · Показать виртуальные модули" }, (context) => runVirtualSystemCommand({ ...context, name: "lsmod" })));
-  commands.push(defineCommand("loginctl", "services", { en: "loginctl [list-sessions|show-session 1] · Show browser-local virtual sessions", ru: "loginctl [list-sessions|show-session 1] · Показать виртуальные сессии браузера" }, (context) => runVirtualSystemCommand({ ...context, name: "loginctl" })));
+  commands.push(defineCommand("dmesg", "services", { en: "dmesg · Show Copland startup and display events", ru: "dmesg · Показать события Copland" }, (context) => runVirtualSystemCommand({ ...context, name: "dmesg" })));
+  commands.push(defineCommand("lsmod", "services", { en: "lsmod · List Copland modules", ru: "lsmod · Показать модули Copland" }, (context) => runVirtualSystemCommand({ ...context, name: "lsmod" })));
+  commands.push(defineCommand("loginctl", "services", { en: "loginctl [list-sessions|show-session 1] · Show Copland sessions", ru: "loginctl [list-sessions|show-session 1] · Показать сессии Copland" }, (context) => runVirtualSystemCommand({ ...context, name: "loginctl" })));
   commands.push(defineCommand("media", "services", { en: "media [status|volume 0..100|play|pause] · Control the shared local player", ru: "media [status|volume 0..100|play|pause] · Управлять общим локальным плеером" }, runMedia, { flags: ["status", "volume", "play", "pause"] }));
-  commands.push(defineCommand("reboot", "services", { en: "reboot · Restart the virtual Copland session only", ru: "reboot · Перезапустить только виртуальную среду Copland" }, (context) => runVirtualSystemCommand({ ...context, name: "reboot" })));
-  commands.push(defineCommand("shutdown", "services", { en: "shutdown · Request a virtual Copland session shutdown only", ru: "shutdown · Запросить выключение только виртуальной Copland OS" }, (context) => runVirtualSystemCommand({ ...context, name: "shutdown" })));
+  commands.push(defineCommand("reboot", "services", { en: "reboot · Restart Copland", ru: "reboot · Перезапустить Copland" }, (context) => runVirtualSystemCommand({ ...context, name: "reboot" })));
+  commands.push(defineCommand("shutdown", "services", { en: "shutdown · Shut down Copland", ru: "shutdown · Выключить Copland" }, (context) => runVirtualSystemCommand({ ...context, name: "shutdown" })));
   return commands;
 }

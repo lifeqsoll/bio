@@ -29,7 +29,7 @@ export function createProcessCommands() {
   add("btop", "btop · Alias for the virtual process snapshot", "btop · Снимок виртуальных процессов", ({ session, services }) => ({ stdout: `COPLAND VIRTUAL PROCESSES\n${formatProcessTable(processes(services, session))}${processHelpHint()}` }));
   add("pstree", "pstree · Show the virtual window tree", "pstree · Дерево виртуальных окон", ({ session, services }) => {
     const rows = processes(services, session).map((item, index) => `${index === processes(services, session).length - 1 ? "└─" : "├─"}${item.name} (${item.pid}) [${item.status}]`);
-    return { stdout: `copland (browser-local)\n${rows.map((row) => `  ${row}`).join("\n")}\n` };
+    return { stdout: `copland\n${rows.map((row) => `  ${row}`).join("\n")}\n` };
   });
   add("pgrep", "pgrep [-f] pattern · Find a virtual process by application name", "pgrep [-f] шаблон · Найти виртуальный процесс по приложению", ({ args, session, services }) => {
     const pattern = args.filter((arg) => arg !== "-f").join(" ").toLowerCase();

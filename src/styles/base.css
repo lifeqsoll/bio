@@ -48,7 +48,7 @@ button:disabled { cursor: not-allowed !important; opacity: .42; }
 .system-rail { position: absolute; z-index: 999; inset: 0 auto 0 0; width: 48px; display: flex; align-items: center; flex-direction: column; overflow-x: hidden; overflow-y: auto; border-right: 1px solid var(--line); background: rgba(216, 228, 231, .94); pointer-events: auto; transition: width .2s ease, transform .24s ease, box-shadow .2s ease; scrollbar-width: thin; }
 .system-rail.is-expanded, .system-rail:focus-within { width: 164px; box-shadow: 6px 0 18px rgba(39, 64, 71, .12); }
 .system-rail.is-hidden { transform: translateX(calc(-100% + 11px)); }
-.system-rail.is-hidden:hover, .system-rail.is-hidden:focus-within, .system-rail.is-hidden.is-expanded { transform: translateX(0); }
+.system-rail.is-hidden:focus-within { transform: translateX(0); }
 .rail-emblem { width: 100%; height: 48px; border: 0; border-bottom: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 21px; color: var(--ink-strong); }
 .rail-emblem span { display: inline-block; transform: scaleX(.86); }
 .rail-wordmark { margin: 13px 0 7px; writing-mode: vertical-rl; transform: rotate(180deg); color: var(--ink-strong); font: 500 9px var(--mono); letter-spacing: .22em; }
@@ -67,7 +67,9 @@ button:disabled { cursor: not-allowed !important; opacity: .42; }
 .rail-version { margin: 0 0 10px; color: #7a898d; font: 7px var(--mono); writing-mode: vertical-rl; }
 .rail-hide-toggle { width: 26px; height: 23px; margin-bottom: 8px; border: 1px solid transparent; background: transparent; color: #718287; cursor: pointer; font: 15px var(--mono); }
 .rail-hide-toggle:hover { border-color: var(--line); color: var(--ink-strong); }
-.rail-reveal { position: absolute; z-index: 1000; top: 48%; left: 0; width: 11px; height: 62px; padding: 0; border: 1px solid var(--line-strong); border-left: 0; background: rgba(221, 231, 233, .95); color: #4b646e; cursor: pointer; font: 12px var(--mono); pointer-events: auto; }
+.rail-reveal { position: absolute; z-index: 1000; top: 48%; left: 0; width: 28px; height: 72px; padding: 0; border: 1px solid var(--line-strong); border-left: 0; background: rgba(221, 231, 233, .98); color: #4b646e; cursor: pointer; font: 15px var(--mono); touch-action: manipulation; pointer-events: auto; }
+.rail-reveal:focus-visible { outline: 2px solid #365e71; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .system-rail.is-hidden:hover { transform: translateX(0); } }
 
 .identity-panel { position: absolute; z-index: 3; top: 20px; left: 76px; display: flex; align-items: center; gap: 11px; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
 .identity-avatar { position: relative; display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; overflow: hidden; border: 1px solid var(--line-strong); background: #c2d1d5; color: var(--ink-strong); font: 18px Unbounded, sans-serif; }
@@ -235,12 +237,7 @@ button:disabled { cursor: not-allowed !important; opacity: .42; }
 .media-player-hidden { position: absolute; z-index: 13; right: 25px; bottom: 86px; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(54, 75, 84, .46); background: rgba(226, 235, 237, .92); color: #526f7c; cursor: pointer; animation: media-icon-arrive .36s cubic-bezier(.2,.75,.25,1) both; }
 .media-player-hidden > i { position: absolute; right: 5px; bottom: 5px; width: 4px; height: 4px; background: transparent; }
 .media-player-hidden.is-playing > i { border-radius: 50%; background: #5b8979; animation: status-pulse 1.5s ease-in-out infinite; }
-.soundcloud-widget-embed { position: fixed; z-index: 10; right: 25px; bottom: 248px; width: min(310px, calc(100vw - 58px)); height: 166px; border: 1px solid rgba(54, 75, 84, .42); background: #e6ecec; opacity: 0; pointer-events: none; transition: opacity .28s ease; }
-body:has(.media-player.is-expanded) .soundcloud-widget-embed { opacity: 1; pointer-events: auto; }
-body:has(.navi-desktop[data-lifecycle="SCREENSAVER"]) .soundcloud-widget-embed,
-body:has(.navi-desktop[data-lifecycle="LOCKED"]) .soundcloud-widget-embed,
-body:has(.navi-desktop[data-lifecycle="SHUTDOWN"]) .soundcloud-widget-embed,
-body:has(.navi-desktop[data-lifecycle="OFF"]) .soundcloud-widget-embed { opacity: 0; pointer-events: none; }
+.soundcloud-widget-embed { position: fixed; z-index: -1; top: 0; left: -10000px; width: 1px; height: 1px; overflow: hidden; border: 0; opacity: 0; pointer-events: none; }
 @keyframes cava-drift { from { transform: scaleY(.24); opacity: .46; } to { transform: scaleY(.82); opacity: .92; } }
 @keyframes status-pulse { 50% { opacity: .35; } }
 @keyframes media-icon-arrive { from { opacity: 0; transform: scale(.25) translate(20px,20px); } to { opacity: 1; transform: scale(1) translate(0); } }
@@ -280,8 +277,6 @@ body:has(.navi-desktop[data-lifecycle="OFF"]) .soundcloud-widget-embed { opacity
 .lifecycle-off .lifecycle-screen-center time, .lifecycle-off .lifecycle-date, .lifecycle-off .lifecycle-session { display: none; }
 .lifecycle-off .lifecycle-screen-center h1 { margin-top: 14px; }
 .lifecycle-screen-foot { font-size: 7px; }
-.soundcloud-widget-embed { display: block; }
-
 .menu-system-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 12px; }
 .menu-system-actions > span { width: 100%; }
 .menu-system-actions button { min-height: 34px; padding: 6px 9px; border: 1px solid rgba(58, 83, 93, .35); background: transparent; color: #46616b; cursor: pointer; font: var(--type-meta) var(--mono); }
@@ -486,9 +481,10 @@ body:has(.navi-desktop[data-lifecycle="OFF"]) .soundcloud-widget-embed { opacity
     --type-terminal: 10px;
     --type-clock: 11px;
   }
+  .system-rail.is-hidden:hover { transform: translateX(calc(-100% + 11px)); }
   .system-rail { width: 38px; }
   .system-rail.is-expanded, .system-rail:focus-within { width: 150px; }
-  .rail-reveal { width: 10px; }
+  .rail-reveal { width: 28px; min-height: 72px; }
   .rail-emblem { height: 40px; }
   .rail-wordmark { margin-top: 12px; font-size: 9px; }
   .rail-actions button { width: 27px; height: 27px; }
@@ -526,7 +522,6 @@ body:has(.navi-desktop[data-lifecycle="OFF"]) .soundcloud-widget-embed { opacity
   .media-visualizer-note { font-size: 6px; }
   .media-player-status a { font-size: 6px; }
   .media-player-hidden { right: 9px; bottom: 88px; }
-  .soundcloud-widget-embed { right: 9px; bottom: 250px; width: min(260px, calc(100vw - 58px)); height: 150px; }
   .lifecycle-screen { padding: 12px 11px; }
   .lifecycle-screen-head, .lifecycle-screen-foot { font-size: 7px; }
   .lifecycle-screen-center { width: calc(100% - 24px); }

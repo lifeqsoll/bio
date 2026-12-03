@@ -1,9 +1,9 @@
 const DEFINITIONS = [
-  ["copland-session", "Copland browser-local desktop session"],
-  ["vfs", "Virtual filesystem and browser-local user documents"],
+  ["copland-session", "Copland desktop session"],
+  ["vfs", "Virtual filesystem and user documents"],
   ["terminal", "Copland shell application"],
   ["system-monitor", "Virtual process, log and channel monitor"],
-  ["media", "Shared browser media player"],
+  ["media", "Shared media player"],
   ["wired-local", "Fictional local WIRED narrative channel"],
   ["sysspectogram", "Prepared SysSpectogram demonstration"],
   ["pentagra", "Prepared PENTAGRA workspace demonstration"],

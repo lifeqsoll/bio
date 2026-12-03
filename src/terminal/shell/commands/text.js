@@ -518,7 +518,7 @@ export function createTextCommands() {
     }),
     defineCommand("sha256sum", "text", { en: "sha256sum [file...]", ru: "sha256sum [файл...]" }, async ({ args, stdin, session, services }) => {
       try {
-        if (!globalThis.crypto?.subtle) throw new Error("Web Crypto SHA-256 is unavailable in this browser.");
+        if (!globalThis.crypto?.subtle) throw new Error("Web Crypto SHA-256 is unavailable.");
         const sources = getSources({ args, stdin, session, services });
         const results = await Promise.all(sources.map(async (source) => {
           const digest = new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(source.text)));

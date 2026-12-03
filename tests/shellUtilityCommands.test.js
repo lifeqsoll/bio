@@ -44,7 +44,7 @@ test("whoami is a structured bilingual profile and --short preserves classic out
   assert.match(full.stdout, /\u001b\[38;2;/);
 });
 
-test("fastfetch and neofetch separate the owner's Arch environment from virtual Copland", async () => {
+test("fastfetch and neofetch separate the owner's Arch environment from Copland", async () => {
   const { shell, session } = fixture("en");
   const fast = await shell.execute("fastfetch", session);
   const neo = await shell.execute("neofetch", session);
@@ -58,11 +58,11 @@ test("fastfetch and neofetch separate the owner's Arch environment from virtual 
     assert.match(output, /Hyprland.*Caelestia/);
     assert.match(output, /COPLAND OS/);
     assert.match(output, /Copland OS Enterprise/);
-    assert.match(output, /Browser session/);
+    assert.doesNotMatch(output, /Browser session/);
     assert.match(output, /RustCraft-PSP,[\s\S]*PENTAGRA/);
     assert.match(output, /TTY-1/);
     assert.match(output, /Theme/);
-    assert.match(output, /not exposed by browser/);
+    assert.match(output, /not exposed in this session/);
   }
 });
 
@@ -77,7 +77,7 @@ test("fastfetch keeps the Copland emblem and profile visible in a narrow termina
   assert.match(plain, /Arch Linux/);
   assert.match(plain, /Visual Studio Code/);
   assert.match(plain, /COPLAND OS/);
-  assert.match(plain, /Сессия браузера/);
+  assert.doesNotMatch(plain, /Сессия браузера/);
   assert.doesNotMatch(plain, /xterm-kitty compatible/);
 });
 

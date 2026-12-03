@@ -28,7 +28,7 @@ function profileSections(locale) {
   ].join("\n");
   const identity = `- ${sections.identity.fields.find((field) => field.key === "nickname").label}: ${PROFILE.identity.nickname}\n- ${sections.identity.fields.find((field) => field.key === "username").label}: ${PROFILE.identity.username}\n- ${sections.identity.fields.find((field) => field.key === "age").label}: ${PROFILE.identity.age}\n- ${sections.identity.fields.find((field) => field.key === "education").label}: ${PROFILE.education[locale]}\n- ${sections.identity.fields.find((field) => field.key === "role").label}: ${PROFILE.role[locale]}`;
   return {
-    "about.md": `# ${PROFILE.identity.nickname}\n\n${PROFILE.about[locale]}\n\n${identity}\n\n### ${sections.currentWork.title}\n\n${projectWork(locale)}\n\n### ${presentation.runtime.label}\n\n${presentation.runtime.name} — ${presentation.runtime.description}.`,
+    "about.md": `# ${PROFILE.identity.nickname}\n\n${PROFILE.about[locale]}\n\n${identity}\n\n### ${sections.currentWork.title}\n\n${projectWork(locale)}`,
     "development-environment.md": `# ${sections.environment.title}\n\n${envLines}`,
     "skills.md": `# ${sections.focusAreas.title}\n\n${interests}`,
     "research.md": `# ${sections.research.title}\n\n${PROFILE.research[locale]}`,

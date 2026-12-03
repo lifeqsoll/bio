@@ -197,7 +197,7 @@ export function createVirtualFileSystem({ storage: suppliedStorage, seed = BUILT
       storage.setItem(VFS_STORAGE_KEY, serialize(nextNodes));
       memoryOnly = false;
     } catch (error) {
-      if (isQuotaError(error)) throw new VfsError("STORAGE_FULL", "Browser storage is full; no changes were saved.");
+      if (isQuotaError(error)) throw new VfsError("STORAGE_FULL", "Storage is full; no changes were saved.");
       storage = null;
       memoryOnly = true;
     }

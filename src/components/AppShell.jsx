@@ -9,7 +9,6 @@ export default function AppShell({ children, lang, onLanguageChange, route, navi
       </main>
       <footer className="shell-footer">
         <span>WIRED OS / PERSONAL INTERFACE</span>
-        <span>VIRTUAL ENVIRONMENT · BROWSER ONLY</span>
       </footer>
     </div>
   );

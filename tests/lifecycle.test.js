@@ -37,8 +37,8 @@ test("idle timeout defaults to five minutes and accepts only supported choices",
   assert.equal(readLockShortcut(storage), "Ctrl+Alt+L");
 });
 
-test("system sound settings clamp volume and playback stays silent without a browser context", () => {
-  assert.deepEqual(getSystemSoundSettings(), { enabled: true, volume: 0.18 });
-  assert.deepEqual(setSystemSoundSettings({ enabled: false, volume: 1.4 }), { enabled: false, volume: 1 });
+test("system sound settings clamp volume and playback stays silent without an audio context", () => {
+  assert.deepEqual(getSystemSoundSettings(), { enabled: true, volume: 0.42, volumeCustom: false });
+  assert.deepEqual(setSystemSoundSettings({ enabled: false, volume: 1.4 }), { enabled: false, volume: 1, volumeCustom: true });
   assert.equal(playSystemSound("ready"), false);
 });
