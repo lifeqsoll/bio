@@ -25,7 +25,7 @@ test("camera pan and zoom respond to input while respecting bounds", () => {
 
 test("concept copy distinguishes the illustration from a PSP build and Minecraft world", () => {
   assert.match(RUSTCRAFT_DEMO_COPY.en, /not a PSP build/i);
-  assert.match(RUSTCRAFT_DEMO_COPY.en, /not a Minecraft world/i);
+  assert.match(RUSTCRAFT_DEMO_COPY.en, /not a PSP build or Minecraft world/i);
   assert.match(RUSTCRAFT_DEMO_COPY.ru, /не.*сборк.*PSP/i);
   assert.match(RUSTCRAFT_DEMO_COPY.ru, /не.*мир.*Minecraft/i);
 });

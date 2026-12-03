@@ -31,5 +31,5 @@ test("Fusion A constraints and non-verdict language are explicit", () => {
   assert.equal(GAVEL_CASES.every(({ fusionA }) => fusionA.geometryVotesOnlyWithCriticalEvidence === true), true);
   assert.match(GAVEL_DISCLOSURE.en, /not an authenticity verdict/i);
   assert.match(GAVEL_DISCLOSURE.ru, /не.*вердикт.*подлинност/i);
-  assert.match(GAVEL_LIMITATIONS.en, /not run in the browser/i);
+  assert.match(GAVEL_LIMITATIONS.en, /do not run here/i);
 });
